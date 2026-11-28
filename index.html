@@ -76,91 +76,8 @@ button:active,button.btn-pressed{transform:scale(.95);filter:brightness(1.3);box
       <div><button class="b-green" id="clkBtn" onclick="toggleClk()">▶ Start Jam</button> <button onclick="resetAll()">↺ Reset</button></div>
     </div>
     <div class="map-shell">
-      <svg id="map" viewBox="0 0 600 420">
-        <defs>
-          <linearGradient id="skyIso" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#0b1f36"/>
-            <stop offset="55%" stop-color="#0d2a3f"/>
-            <stop offset="100%" stop-color="#07111e"/>
-          </linearGradient>
-          <linearGradient id="dawnLand" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#8b9467"/>
-            <stop offset="45%" stop-color="#6e8248"/>
-            <stop offset="100%" stop-color="#5a6b3c"/>
-          </linearGradient>
-          <linearGradient id="riverIso" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#175873"/>
-            <stop offset="50%" stop-color="#2282a3"/>
-            <stop offset="100%" stop-color="#13465e"/>
-          </linearGradient>
-          <radialGradient id="buffPurp">
-            <stop offset="0%" stop-color="#a855f7" stop-opacity=".9"/>
-            <stop offset="100%" stop-color="#581c87" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="buffOrng">
-            <stop offset="0%" stop-color="#fb923c" stop-opacity=".9"/>
-            <stop offset="100%" stop-color="#9a3412" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-
-        <rect width="600" height="420" fill="url(#skyIso)"/>
-        <polygon points="300,26 558,196 300,398 42,196" fill="#132238" opacity=".8" transform="translate(0,12)"/>
-        <polygon points="300,22 558,192 300,390 42,192" fill="url(#dawnLand)" stroke="#a3b18a" stroke-width="2.5"/>
-        <polygon points="42,192 152,266 210,295 148,342 42,236" fill="#d6d1b1" opacity=".68"/>
-        <polygon points="300,22 458,126 558,192 482,226 368,112" fill="#7c6d5b" opacity=".52"/>
-
-        <polygon points="88,162 282,34 310,48 116,178" fill="#b7ba84" opacity=".65"/>
-        <polygon points="148,244 452,144 472,158 168,258" fill="#b7ba84" opacity=".65"/>
-        <polygon points="286,376 518,210 538,224 306,390" fill="#b7ba84" opacity=".65"/>
-
-        <path d="M165,126 C235,162 282,194 338,236 C388,272 425,294 468,308 L448,324 C400,306 358,278 306,240 C252,200 202,168 145,140 Z" fill="url(#riverIso)" opacity=".92"/>
-        <ellipse cx="235" cy="122" rx="38" ry="19" fill="url(#riverIso)" stroke="#38bdf8" stroke-width="1.2"/>
-        <ellipse cx="405" cy="282" rx="38" ry="19" fill="url(#riverIso)" stroke="#38bdf8" stroke-width="1.2"/>
-
-        <ellipse cx="176" cy="186" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
-        <ellipse cx="272" cy="154" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
-        <ellipse cx="328" cy="264" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
-        <ellipse cx="424" cy="218" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
-        <ellipse cx="225" cy="312" rx="18" ry="9.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
-
-        <ellipse cx="192" cy="158" rx="20" ry="11" fill="url(#buffPurp)"/>
-        <ellipse cx="192" cy="158" rx="9" ry="5" fill="#7e22ce" stroke="#f3e8ff" stroke-width="1.2"/>
-        <text x="192" y="161" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">⚡P</text>
-
-        <ellipse cx="248" cy="286" rx="20" ry="11" fill="url(#buffOrng)"/>
-        <ellipse cx="248" cy="286" rx="9" ry="5" fill="#ea580c" stroke="#ffedd5" stroke-width="1.2"/>
-        <text x="248" y="289" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">🔥O</text>
-
-        <ellipse cx="348" cy="128" rx="20" ry="11" fill="url(#buffOrng)"/>
-        <ellipse cx="348" cy="128" rx="9" ry="5" fill="#ea580c" stroke="#ffedd5" stroke-width="1.2"/>
-        <text x="348" y="131" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">🔥O</text>
-
-        <ellipse cx="408" cy="248" rx="20" ry="11" fill="url(#buffPurp)"/>
-        <ellipse cx="408" cy="248" rx="9" ry="5" fill="#7e22ce" stroke="#f3e8ff" stroke-width="1.2"/>
-        <text x="408" y="251" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">⚡P</text>
-
-        <ellipse cx="235" cy="122" rx="20" ry="10" fill="#581c87" stroke="#e879f9" stroke-width="1.4"/>
-        <text x="235" y="125" text-anchor="middle" fill="#fae8ff" font-size="7.5" font-weight="bold">👑 LORD</text>
-
-        <ellipse cx="405" cy="282" rx="20" ry="10" fill="#0f766e" stroke="#5eead4" stroke-width="1.4"/>
-        <text x="405" y="285" text-anchor="middle" fill="#ccfbf1" font-size="7.5" font-weight="bold">🐢 TURTLE</text>
-
-        <polygon points="108,242 134,228 160,242 134,256" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
-        <text x="134" y="245" text-anchor="middle" fill="#fff" font-size="7.8" font-weight="bold">🏰 BLUE</text>
-
-        <polygon points="442,84 468,70 494,84 468,98" fill="#b91c1c" stroke="#fca5a5" stroke-width="2"/>
-        <text x="468" y="87" text-anchor="middle" fill="#fff" font-size="7.8" font-weight="bold">🏯 RED</text>
-
-        <rect x="332" y="54" width="16" height="15" rx="4" fill="#dc2626" stroke="#fecaca"/>
-        <text x="340" y="64" text-anchor="middle" fill="#fff" font-size="7.8">🗼</text>
-        <rect x="392" y="156" width="16" height="15" rx="4" fill="#dc2626" stroke="#fecaca"/>
-        <text x="400" y="166" text-anchor="middle" fill="#fff" font-size="7.8">🗼</text>
-        <rect x="482" y="232" width="16" height="15" rx="4" fill="#dc2626" stroke="#fecaca"/>
-        <text x="490" y="242" text-anchor="middle" fill="#fff" font-size="7.8">🗼</text>
-
-        <text x="122" y="96" fill="#fde68a" font-size="9.5" font-weight="bold">GOLD LANE</text>
-        <text x="458" y="346" fill="#93c5fd" font-size="9.5" font-weight="bold">EXP LANE</text>
-        <text x="292" y="216" fill="#f8fafc" font-size="9" font-weight="bold" opacity=".85">MID LANE</text>
+      <svg id="map" viewBox="0 0 600 420" width="600" height="420">
+        <image href="97998.jpg" x="0" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice"/>
 
         <g id="vec"></g>
         <g id="lord" style="display:none">
@@ -396,7 +313,7 @@ function switchTab(n){
     if(el("tabBtn"+i))el("tabBtn"+i).classList.toggle("active",i===n);
     if(el("pane"+i))el("pane"+i).classList.toggle("active",i===n);
   });
-  setFeed("Pindah Tab "+n,"Tab Aktif: "+(n===1?"Papan Strategi":"Mekanik Hero & Build"),n===1?"Kembali ke papan strategi isometrik 90 FPS.":"Pilih hero dan kondisi lawan untuk melihat build 6 slot dan cara counter.");
+  setFeed("Pindah Tab "+n,"Tab Aktif: "+(n===1?"Papan Strategi":"Mekanik Hero & Build"),n===1?"Kembali ke papan strategi 90 FPS.":"Pilih hero dan kondisi lawan untuk melihat build 6 slot dan cara counter.");
 }
 
 function draw(){
