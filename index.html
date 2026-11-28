@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MLBB Isometric Tactical Board</title>
+<title>MLBB Pro Tactical Board & Secret Mechanics</title>
 <style>
 :root{
   --bg:#070b14;--card:#121b30;--border:#27385c;
@@ -19,10 +19,10 @@ html,body{margin:0;padding:0;background:radial-gradient(circle at top,#111d38 0%
 .tab-btn{padding:11px 10px;border-radius:11px;border:1px solid #33466e;background:#11192c;color:#cbd5e1;font-weight:800;font-size:.82rem;cursor:pointer;transition:.2s}
 .tab-btn.active{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;border-color:#93c5fd;box-shadow:0 4px 15px rgba(59,130,246,.35)}
 .tab-pane{display:none}.tab-pane.active{display:block}
-  .grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr}}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.grid{grid-template-columns:1.12fr .88fr}}
 .card{background:linear-gradient(180deg,#131d33,#0e1526);border:1px solid var(--border);border-radius:13px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .card-title{font-weight:800;font-size:.88rem;color:#fde68a;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e2d4a;padding-bottom:6px}
-.map-shell{max-width:600px;margin:auto;border:2px solid #3c5685;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(14,165,233,.2);touch-action:pan-y;background:#07131f}
+.map-shell{max-width:560px;margin:auto;border:2px solid #3c5685;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(14,165,233,.22);touch-action:pan-y;background:#0d1b2a;position:relative}
 svg#map{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
 button,select{font:inherit;font-size:.76rem;border-radius:8px;border:1px solid #33466e;background:#18243e;color:#f8fafc;padding:7px 9px}
@@ -36,6 +36,9 @@ button{cursor:pointer;font-weight:700;transition:transform .1s}button:active{tra
   .explain-box{background:linear-gradient(135deg,#0b1324,#171c36);border:1px solid #3b5bdb;border-left:4px solid #38bdf8;border-radius:10px;padding:10px;margin-top:8px}
 .explain-box b{color:#38bdf8;font-size:.82rem;display:block;margin-bottom:4px}
 .explain-box p{margin:0;font-size:.78rem;line-height:1.5;color:#e2e8f0}
+.secret-box{background:linear-gradient(135deg,#1e1b2e,#141a29);border:1px solid #f59e0b;border-left:4px solid #fbbf24;border-radius:10px;padding:9px;margin-top:8px}
+.secret-box b{color:#fbbf24;font-size:.8rem;display:block;margin-bottom:3px}
+.secret-box p{margin:0;font-size:.76rem;line-height:1.48;color:#fef3c7}
 .t-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .t-box{background:#17223b;border:1px solid #2b3d63;border-radius:8px;padding:6px;font-size:.73rem;cursor:pointer}
 .hp{height:6px;background:#090d16;border-radius:99px;overflow:hidden;margin-top:4px}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .25s}
@@ -56,14 +59,14 @@ button{cursor:pointer;font-weight:700;transition:transform .1s}button:active{tra
 <body>
 <div class="wrap">
 <div class="topbar">
-  <h1>MLBB ISOMETRIC TACTICAL BOARD & HERO MECHANICS</h1>
-  <p>Peta Isometrik Land of Dawn • 90 FPS Smooth • Rotasi Menang/Kalah • 5 Lane & Build Meta</p>
+  <h1>MLBB PRO TACTICAL BOARD & HIDDEN MECHANICS</h1>
+  <p>Auto Rotasi Pro Full Match (00:00–End) • Rahasia Basic yang Jarang Diketahui • 90 FPS • 5 Lane & Build Meta</p>
 </div>
 <div class="tabs">
-  <button class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">🗺️ TAB 1: PAPAN STRATEGI & ROTASI</button>
+  <button class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">🗺️ TAB 1: PAPAN STRATEGI & AUTO ROTASI PRO</button>
   <button class="tab-btn" id="tabBtn2" onclick="switchTab(2)">⚔️ TAB 2: MEKANIK HERO, COUNTER & ITEM</button>
 </div>
-<!-- ==================== TAB 1: PAPAN STRATEGI ISOMETRIK ==================== -->
+<!-- ==================== TAB 1: PAPAN STRATEGI MINIMAP ==================== -->
 <div class="tab-pane active" id="pane1">
 <div class="grid">
   <div class="card">
@@ -72,58 +75,28 @@ button{cursor:pointer;font-weight:700;transition:transform .1s}button:active{tra
       <div><button class="b-green" onclick="toggleClk()">Start/Pause</button> <button onclick="resetAll()">Reset</button></div>
     </div>
     <div class="map-shell">
-      <svg id="map" viewBox="0 0 600 420">
-        <defs>
-          <linearGradient id="skyBg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0b1d33"/><stop offset="100%" stop-color="#060e1a"/></linearGradient>
-          <linearGradient id="isoGround" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6b7a49"/><stop offset="48%" stop-color="#879358"/><stop offset="100%" stop-color="#5a6a3d"/></linearGradient>
-          <linearGradient id="isoBaseBlue" x1="0%" y1="100%" x2="60%" y2="40%"><stop offset="0%" stop-color="#c9c39e"/><stop offset="100%" stop-color="#8c8c62"/></linearGradient>
-          <linearGradient id="isoRiver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#154e66"/><stop offset="50%" stop-color="#227594"/><stop offset="100%" stop-color="#113c52"/></linearGradient>
-          <radialGradient id="purpAura"><stop offset="0%" stop-color="#a855f7" stop-opacity=".85"/><stop offset="100%" stop-color="#581c87" stop-opacity="0"/></radialGradient>
-          <radialGradient id="orngAura"><stop offset="0%" stop-color="#fb923c" stop-opacity=".85"/><stop offset="100%" stop-color="#9a3412" stop-opacity="0"/></radialGradient>
-        </defs>
-        <!-- Latar Langit & Jurang Land of Dawn -->
-        <rect width="600" height="420" fill="url(#skyBg)"/>
-        <polygon points="300,26 556,195 300,398 44,195" fill="#1b2638" opacity=".65" transform="translate(0,12)"/>
-        <!-- Papan Belah Ketupat Isometrik Utama -->
-        <polygon points="300,24 556,192 300,392 44,192" fill="url(#isoGround)" stroke="#9ca3af" stroke-width="3"/>
-        <!-- Area Stone Base Biru (Kiri Bawah) -->
-        <polygon points="44,192 162,272 222,298 158,348 44,240" fill="url(#isoBaseBlue)" opacity=".72"/>
-        <!-- Area Stone Base Merah (Kanan Atas) -->
-        <polygon points="300,24 465,132 556,192 478,225 365,112" fill="#7c6f5b" opacity=".55"/>
-                <!-- 3 Lane Isometrik (EXP Atas-Kiri, MID Diagonal, GOLD Bawah-Kanan) -->
-        <polygon points="95,160 285,36 312,50 122,176" fill="#a8ad76" opacity=".65"/>
-        <polygon points="150,245 450,145 470,158 170,258" fill="#a8ad76" opacity=".65"/>
-        <polygon points="285,378 515,212 534,225 304,390" fill="#a8ad76" opacity=".65"/>
-        <!-- Sungai Diagonal & Kolam Pit -->
-        <path d="M168,132 C235,165 280,195 335,235 C385,270 420,290 462,302 L442,318 C395,302 355,275 305,238 C252,200 205,172 148,145 Z" fill="url(#isoRiver)"/>
-        <ellipse cx="222" cy="128" rx="34" ry="18" fill="url(#isoRiver)" stroke="#38bdf8" stroke-width="1" opacity=".85"/>
-        <ellipse cx="418" cy="285" rx="36" ry="19" fill="url(#isoRiver)" stroke="#38bdf8" stroke-width="1" opacity=".85"/>
-        <!-- Tebing & Semak Rumput -->
-        <ellipse cx="182" cy="182" rx="18" ry="10" fill="#365314" stroke="#65a30d" stroke-width="1"/>
-        <ellipse cx="268" cy="148" rx="18" ry="10" fill="#365314" stroke="#65a30d" stroke-width="1"/>
-        <ellipse cx="332" cy="268" rx="18" ry="10" fill="#365314" stroke="#65a30d" stroke-width="1"/>
-        <ellipse cx="422" cy="222" rx="18" ry="10" fill="#365314" stroke="#65a30d" stroke-width="1"/>
-        <ellipse cx="240" cy="312" rx="20" ry="11" fill="#365314" stroke="#65a30d" stroke-width="1"/>
-        <!-- Buff Ungu & Oranye -->
-        <ellipse cx="195" cy="162" rx="22" ry="12" fill="url(#purpAura)"/><ellipse cx="195" cy="162" rx="10" ry="6" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1.2"/><text x="195" y="165" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">⚡P</text>
-        <ellipse cx="255" cy="285" rx="22" ry="12" fill="url(#orngAura)"/><ellipse cx="255" cy="285" rx="10" ry="6" fill="#ea580c" stroke="#fed7aa" stroke-width="1.2"/><text x="255" y="288" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">🔥O</text>
-        <ellipse cx="345" cy="135" rx="22" ry="12" fill="url(#orngAura)"/><ellipse cx="345" cy="135" rx="10" ry="6" fill="#ea580c" stroke="#fed7aa" stroke-width="1.2"/><text x="345" y="138" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">🔥O</text>
-        <ellipse cx="405" cy="252" rx="22" ry="12" fill="url(#purpAura)"/><ellipse cx="405" cy="252" rx="10" ry="6" fill="#7e22ce" stroke="#e9d5ff" stroke-width="1.2"/><text x="405" y="255" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">⚡P</text>
-        <!-- Pit Turtle & Lord -->
-        <ellipse cx="222" cy="128" rx="18" ry="10" fill="#0f766e" stroke="#5eead4" stroke-width="1.5"/><text x="222" y="131" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">🐢TURTLE</text>
-        <ellipse cx="418" cy="285" rx="19" ry="10" fill="#92400e" stroke="#fcd34d" stroke-width="1.5"/><text x="418" y="288" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">👑LORD</text>
-        <!-- Base Crystal Biru & Merah -->
-        <polygon points="118,248 142,235 166,248 142,262" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/><text x="142" y="251" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">🏰BLUE</text>
-        <polygon points="442,88 466,75 490,88 466,102" fill="#b91c1c" stroke="#fca5a5" stroke-width="2"/><text x="466" y="91" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">🏯RED</text>
-        <!-- Turret Merah (EXP, MID, GOLD) -->
-        <rect x="335" y="55" width="16" height="16" rx="4" fill="#dc2626" stroke="#fca5a5"/><text x="343" y="66" text-anchor="middle" fill="#fff" font-size="8">🗼</text>
-        <rect x="392" y="158" width="16" height="16" rx="4" fill="#dc2626" stroke="#fca5a5"/><text x="400" y="169" text-anchor="middle" fill="#fff" font-size="8">🗼</text>
-        <rect x="478" y="232" width="16" height="16" rx="4" fill="#dc2626" stroke="#fca5a5"/><text x="486" y="243" text-anchor="middle" fill="#fff" font-size="8">🗼</text>
-        <!-- Label Lane -->
-        <text x="155" y="85" fill="#e2e8f0" font-size="10" font-weight="bold">EXP LANE</text>
-        <text x="455" y="348" fill="#fde68a" font-size="10" font-weight="bold">GOLD LANE</text>
+      <svg id="map" viewBox="0 0 600 600">
+        <!-- Fallback Background jika minimap.jpg belum terupload -->
+        <rect width="600" height="600" fill="#16302b"/>
+        <path d="M55 545V75Q55 55 75 55H525M65 535L535 65M75 545H525Q545 545 545 525V75" fill="none" stroke="#475569" stroke-width="24" opacity=".4"/>
+        <path d="M95 95Q300 300 505 505" fill="none" stroke="#0e7490" stroke-width="36" opacity=".55"/>
+        <!-- Gambar Asli Minimap MLBB (Pastikan file minimap.jpg ada di folder sama) -->
+        <image href="minimap.jpg" x="0" y="0" width="600" height="600" preserveAspectRatio="none"/>
+        <!-- Overlay Label Lane & Pit Objektif -->
+        <rect x="115" y="14" width="84" height="20" rx="6" fill="rgba(15,23,42,.85)" stroke="#60a5fa"/>
+        <text x="157" y="28" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="bold">EXP LANE</text>
+        <rect x="405" y="566" width="90" height="20" rx="6" fill="rgba(15,23,42,.85)" stroke="#fbbf24"/>
+        <text x="450" y="580" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold">GOLD LANE</text>
+        <rect x="174" y="178" width="68" height="17" rx="5" fill="rgba(15,23,42,.78)"/>
+        <text x="208" y="190" text-anchor="middle" fill="#67e8f9" font-size="9" font-weight="bold">🐢 TURTLE</text>
+        <rect x="382" y="408" width="62" height="17" rx="5" fill="rgba(15,23,42,.78)"/>
+        <text x="413" y="420" text-anchor="middle" fill="#f0abfc" font-size="9" font-weight="bold">👑 LORD</text>
+                <!-- Layer Garis Arah Rotasi, Lord & Pion Hero -->
         <g id="vec"></g>
-        <g id="lord" style="display:none"><circle cx="418" cy="285" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><text x="418" y="289" text-anchor="middle" fill="#000" font-size="9" font-weight="bold">👑</text></g>
+        <g id="lord" style="display:none">
+          <circle cx="415" cy="395" r="19" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+          <text x="415" y="400" text-anchor="middle" fill="#000" font-size="12" font-weight="bold">👑</text>
+        </g>
         <g id="toks"></g>
       </svg>
     </div>
@@ -135,41 +108,39 @@ button{cursor:pointer;font-weight:700;transition:transform .1s}button:active{tra
   </div>
     <div style="display:flex;flex-direction:column;gap:10px">
     <div class="card">
-      <div class="card-title"><span>🎯 Skenario Rotasi Pro (Menang, Kalah & Objektif)</span><span class="badge tier-situ">90 FPS</span></div>
+      <div class="card-title"><span>🎬 Auto Rotasi Pro Player (Full Match & Per Kondisi)</span><span class="badge tier-situ">90 FPS</span></div>
+      <div class="row">
+        <button class="b-gold" style="flex:1;padding:9px" onclick="autoProFull()">🚀 AUTO ROTASI PRO FULL MATCH (00:00 → END)</button>
+      </div>
       <div class="row">
         <select id="scnSel" style="flex:1">
-          <option value="early_turtle">1. Early 02:00: Setup Kontes Turtle (Seimbang)</option>
-          <option value="win_snowball">2. Kondisi MENANG: Freeze Lane & Invade Jungle Musuh</option>
-          <option value="win_split">3. Kondisi MENANG: 1-3-1 Split Push & Pancing Lord</option>
-          <option value="lose_def">4. Kondisi KALAH: High-Ground Defense & Cut Minion</option>
-          <option value="lose_trade">5. Kondisi KALAH: Cross-Map Trade (Tukar Objektif)</option>
-          <option value="lose_pickoff">6. Kondisi KALAH: Bush Trap (Jebakan Semak) Comeback</option>
+          <option value="basic_vision">1. BASIC RAHASIA: Buka Semak River & Bantu Mid Wave 1</option>
+          <option value="basic_path">2. BASIC RAHASIA: Pathing Buff Berlawanan Menuju Gold</option>
+          <option value="basic_freeze">3. BASIC RAHASIA: Freeze Minion & Last-Hit Tanpa Push</option>
+          <option value="early_turtle">4. Early 02:00: Setup Kontes Turtle (Seimbang)</option>
+          <option value="win_snowball">5. Kondisi MENANG: Invade Buff & Kunci Jungle Musuh</option>
+          <option value="win_split">6. Kondisi MENANG: 1-3-1 Split Push & Pancing Lord</option>
+          <option value="lose_def">7. Kondisi KALAH: High-Ground Defense & Cut Minion</option>
+          <option value="lose_trade">8. Kondisi KALAH: Cross-Map Trade (Tukar Objektif)</option>
+          <option value="lose_pickoff">9. Kondisi KALAH: Bush Trap (Jebakan Semak) Comeback</option>
         </select>
-        <button class="b-blue" onclick="runScenario()">▶ Jalankan</button>
+        <button class="b-blue" onclick="runScenario()">▶ Putar</button>
       </div>
       <div class="row">
         <button class="b-purp" onclick="actBuff()">⚡ JG Clear Buff</button>
         <select id="gLane"><option value="gold">Gank Gold</option><option value="exp">Gank EXP</option><option value="mid">Gank Mid</option></select>
         <button class="b-cyan" onclick="actGank()">🛡️ Roam+Mid Gank</button>
-      </div>
-      <div class="row">
         <button class="b-gold" onclick="actInv()">🔥 Rusuh Buff</button>
-        <button class="b-red" onclick="actKill()">💀 Pickoff 1</button>
-        <button class="b-red" onclick="actWipe()">💥 Wipe Out</button>
-        <button class="b-gold" onclick="actLord()">👑 Lord March</button>
-        <button class="b-green" onclick="actEnd()">🏆 Push End</button>
+        <button class="b-red" onclick="actKill()">💀 Pickoff</button>
+        <button class="b-gold" onclick="actLord()">👑 Lord</button>
       </div>
       <div class="explain-box" id="expBox">
         <b>💡 Analisis Taktis & Alasan Rotasi:</b>
-        <p id="expTxt">Drag pion untuk geser bebas, atau tap pion untuk ganti hero (133 hero). Pilih skenario rotasi untuk melihat alasan taktisnya.</p>
+        <p id="expTxt">Tekan tombol <b>AUTO ROTASI PRO FULL MATCH</b> di atas untuk melihat urutan rotasi pro player dari menit 00:00 sampai end game beserta rahasia basic yang jarang diketahui pemain publik.</p>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span>📋 Aturan Rotasi Cepat</span></div>
-      <div style="font-size:.76rem;line-height:1.5;color:#cbd5e1">
-        • <b>Menit 00:00–01:45:</b> Mid clear wave cepat agar Roamer bisa membuka vision sungai dan jungler mencapai level 4.<br>
-        • <b>Saat Unggul (Menang):</b> Kuasai buff lawan dan paksa objektif; jangan memberi <i>shut-down gold</i> secara cuma-cuma.<br>
-        • <b>Saat Tertinggal (Kalah):</b> Hindari war 5v5 terbuka; curi turret di sisi peta berlawanan saat musuh mengambil Lord.
+      <div class="secret-box" id="secBox">
+        <b>🤫 Rahasia Basic Pro Player (Yang Jarang Orang Tahu):</b>
+        <p id="secTxt">1) Jangan pernah pukul minion pertama sekuat tenaga jika ingin menang lane—cukup <i>last-hit</i> agar gelombang tertahan di depan turretmu.<br>2) Roamer tidak diam di Gold Lane dari menit 0, melainkan bantu Mid clear wave pertama agar Mid bisa rotasi lebih cepat dari Mage musuh.</p>
       </div>
     </div>
   </div>
@@ -193,8 +164,8 @@ button{cursor:pointer;font-weight:700;transition:transform .1s}button:active{tra
         <select id="cSel" style="flex:1" onchange="updHero()">
           <option value="std">Sikon: Build Meta Standar</option>
           <option value="brs">Sikon: Lawan Burst Magic/Fisik</option>
-          <option value="tnk">Sikon: Lawan Tank Tebal</option>
-          <option value="hel">Sikon: Lawan Regen / Spell Vamp</option>
+          <option value="tnk">Sikon: Lawan Tank Tebal (HP Tinggi)</option>
+          <option value="hel">Sikon: Lawan Regen / Spell Vamp Deras</option>
           <option value="cc">Sikon: Lawan Banyak Crowd Control</option>
           <option value="snw">Sikon: Snowball / Unggul Jauh</option>
           <option value="def">Sikon: Bertahan / Tertinggal Gold</option>
@@ -205,31 +176,31 @@ button{cursor:pointer;font-weight:700;transition:transform .1s}button:active{tra
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🎮 Mekanik Wajib Setiap Lane</span></div>
+      <div class="card-title"><span>🎮 Mekanik Wajib & Rahasia Basic Setiap Lane</span></div>
       <div class="lane-grid">
         <div class="lane-box">
-          <h4>🛡️ EXP LANE</h4>
-          • <b>Wave Control:</b> Freeze wave di dekat turret saat unggul agar EXP musuh tertinggal level.<br>
-          • <b>Rotasi Turtle:</b> Bersihkan wave sebelum menit 01:45 lalu rotasi ke pit Turtle.<br>
-          • <b>Sudut Masuk:</b> Cari jalur flank dari samping agar tidak tertahan frontliner musuh.
+          <h4>🛡️ EXP LANE (Wave & Flank)</h4>
+          • <b>Basic Tersembunyi:</b> Jangan langsung pakai skill ke minion wave 1 jika kalah duel; tunggu minion musuh maju lalu <i>freeze</i> di depan turret.<br>
+          • <b>Timing 01:45:</b> Bersihkan wave ke-3 lebih cepat agar sampai di pit Turtle sebelum EXP lawan.<br>
+          • <b>Sudut Masuk:</b> Masuk teamfight dari semak samping mengincar Mage/MM, bukan menabrak Tank.
         </div>
         <div class="lane-box">
-          <h4>🗡️ JUNGLE</h4>
-          • <b>Pathing Buff:</b> Mulai dari buff berlawanan dengan Gold Lane agar rotasi level 4 tepat waktu.<br>
-          • <b>Retribution Combo:</b> Satukan skill burst tertinggi + Retribution saat HP objektif di batas merah.<br>
-          • <b>Disiplin Tempo:</b> Tukar objektif jika tim kalah jumlah atau kalah prioritas lane.
+          <h4>🗡️ JUNGLE (Tempo & Retribution)</h4>
+          • <b>Basic Tersembunyi:</b> Mulai dari buff yang berlawanan dengan Gold Lane agar saat selesai clear (level 4 menit 01:40) posisimu langsung siap gank Gold Lane.<br>
+          • <b>Combo Retri:</b> Tekan skill burst + Retribution secara bersamaan saat HP objektif menyentuh batas merah.<br>
+          • <b>Tukar Objektif:</b> Jika kalah prioritas lane, tukar Turtle dengan mencuri buff musuh di sisi seberang.
         </div>
         <div class="lane-box">
-          <h4>🔮 MID LANE</h4>
-          • <b>Clear & Hilang:</b> Hapus minion secepatnya lalu rotasi ke side lane agar musuh tertekan.<br>
-          • <b>Aman di Sungai:</b> Ikuti jalur vision Roamer dan jangan cek semak sendirian.<br>
-          • <b>Poke Objektif:</b> Cicil HP lawan sebelum Turtle/Lord muncul.
+          <h4>🔮 MID LANE (Aturan 3 Detik)</h4>
+          • <b>Basic Tersembunyi:</b> Setelah clear minion, langsung menghilang ke belakang/semak meski tidak jadi gank—ikonmu yang hilang memaksa side lane musuh mundur.<br>
+          • <b>Aman di Sungai:</b> Selalu lewat jalur yang sudah dicek Roamer; jangan cek semak pakai badan.<br>
+          • <b>Poke Objektif:</b> Cicil HP Jungler musuh sebelum Turtle/Lord muncul agar Retribution-nya terganggu.
         </div>
         <div class="lane-box">
-          <h4>🏹 GOLD LANE & ROAMER</h4>
-          • <b>Gold Lane:</b> Ambil gold shield turret saat Jungler/Mid musuh terlihat; freeze saat tertekan.<br>
-          • <b>Roamer:</b> Buka vision semak river dan simpan CC utama untuk menghentikan diver carry.<br>
-          • <b>Cover Early:</b> Roamer bantu amankan Gold Lane sebelum shield turret runtuh.
+          <h4>🏹 GOLD LANE & ROAMER (Scaling & Vision)</h4>
+          • <b>Gold Lane:</b> Hanya pukul <i>gold shield</i> turret saat Jungler & Mid musuh terlihat di mini-map; <i>freeze wave</i> jika kalah duel.<br>
+          • <b>Roamer:</b> Buka semak sungai terlebih dahulu dan simpan skill CC utama khusus untuk menghentikan diver lawan.<br>
+          • <b>Sinergi:</b> Roamer wajib hadir di Gold Lane sebelum menit 05:00 saat shield turret masih aktif.
         </div>
       </div>
     </div>
@@ -247,56 +218,56 @@ button{cursor:pointer;font-weight:700;transition:transform .1s}button:active{tra
 </div>
 <script>
 const HEROES=[
-["Suyou","JUNGLE","META","Tap skill untuk burst cepat (wujud manusia) atau tahan skill untuk dash jauh & damage reduction (wujud Immortal).","Gunakan CC instan (Franco, Kaja, Khufra) tepat saat Suyou menahan skill dan beli Antique Cuirass."],
-["Zhuxin","MID","META","Angkat target berulang dengan Lantern Flare lalu banting ke arah tim; tutup skill saat tidak mengenai target agar mana hemat.","Gunakan assassin burst cepat (Hayabusa, Ling, Joy) atau Tough Boots + Purify."],
+["Suyou","JUNGLE","META","Tap skill untuk burst cepat (wujud manusia) atau tahan skill untuk dash jauh & pengurangan damage (wujud Immortal).","Gunakan CC instan (Franco, Kaja, Khufra) tepat saat Suyou menahan skill dan beli Antique Cuirass."],
+["Zhuxin","MID","META","Angkat musuh berulang dengan Lantern Flare lalu banting ke arah tim; tutup skill saat tidak mengenai target agar mana hemat.","Gunakan assassin burst cepat (Hayabusa, Ling, Joy) atau Tough Boots + Purify."],
 ["Kalea","ROAM","META","Manfaatkan zona air untuk meningkatkan basic attack penyembuh dan banting target prioritas dengan ultimate.","Pilih Diggie atau Purify untuk menggagalkan bantingan area serta beli Dominance Ice / Glowing Wand."],
-["Lukas","EXP","META","Kumpulkan Resolve lewat serangan agar wujud Beast bertahan lebih lama untuk duel jarak dekat.","Pasang anti-heal sejak awal dan hindari lorong sempit saat Lukas berubah menjadi Beast."],
-["Obsidia","GOLD","META","Jaga jarak tembak optimal untuk menumpuk pasif penetrasi dan gunakan dash untuk reposisi.","Lakukan gank sebelum menit ke-5 dan beli Blade Armor + Dominance Ice."],
-["Zetian","MID","META","Buka serangan area jarak jauh dari lini belakang sambil menjaga jarak aman dengan knock-back.","Gunakan assassin flanker mobile (Ling, Fanny, Lancelot) untuk menembus lini belakang."],
-["Veldora","JUNGLE","META","Masuk setelah CC utama musuh keluar untuk memaksimalkan reset eksekusi beruntun.","Kunci pergerakan memakai Khufra atau Minsitthar dan pasang Antique Cuirass / Winter Crown."],
-["Fanny","JUNGLE","META","Kombinasikan kabel cepat untuk masuk-keluar tebing sekaligus memicu Prey Mark.","Invade buff ungu sejak menit pertama dan kunci dengan Khufra, Minsitthar, Franco, atau Saber."],
-["Hayabusa","JUNGLE","META","Tinggalkan bayangan Quad Shadow di tempat aman sebelum masuk dengan Ougi: Shadow Kill.","Beli Winter Crown atau Wind of Nature saat ulti aktif dan berdiri dekat gelombang minion."],
-["Ling","JUNGLE","META","Lompat antar dinding untuk mencari sudut flank ke lini belakang dan gunakan Tempest of Blades.","Rusuh buff ungu di early game dan kunci dengan Minsitthar, Kaja, atau Khufra."],
-["Chip","ROAM","META","Pasang portal jaringan di semak sekitar Turtle/Lord untuk memanggil tim secara mendadak.","Waspadai portal di semak objektif dan siapkan CC area (Atlas, Tigreal, Terizla)."],
-["Mathilda","ROAM","META","Tarik rekan keluar dari bahaya memakai Guiding Wind atau terbang inisiasi dengan Circling Eagle.","Gunakan Minsitthar untuk melarang dash atau Esmeralda untuk menyerap shield."],
-["Yu Zhong","EXP","META","Picu 5 stack Sha Residue pada banyak musuh untuk menghisap HP saat masuk mode Black Dragon.","Beli Dominance Ice / Sea Halberd dan jangan berdempetan saat Yu Zhong mendarat."],
-["Beatrix","GOLD","META","Ganti senjata sesuai situasi: Wesker (shotgun) jarak dekat dan Renner/Bennett untuk poke jauh.","Perhatikan ikon senjata di atas kepala Beatrix sebelum mendekat dan beli Antique Cuirass."],
-["Harith","GOLD","META","Spam Chrono Dash di atas Zaman Force untuk mendapatkan shield dan cooldown singkat.","Gunakan Minsitthar, Phoveus, atau Esmeralda untuk menghukum dash dan menyerap shield."],
-["Julian","JUNGLE","META","Gunakan 2 skill berbeda lalu akhiri dengan skill ke-3 Enhanced di level 3.","Beli Athena's Shield / Radiant Armor dan hindari duel dekat saat Julian level 3."],
-["Fredrinn","JUNGLE","META","Simpan energi kristal abu-abu lalu lepaskan Appraiser's Wrath saat HP rendah.","Gunakan Karrie, Valir, atau X.Borg serta jaga jarak saat kristal abu-abu penuh."],
-["Valentina","MID","META","Curi ultimate terbaik musuh dan manfaatkan dash ganda untuk poke agresif.","Hindari pick ulti teamfight besar tanpa perlindungan atau tekan Valentina di early."],
-["Tigreal","ROAM","META","Kombinasikan Flicker + Implosion untuk menarik banyak musuh lalu dorong dengan Sacred Hammer.","Pilih Diggie atau bawa Purify untuk membatalkan tarikan Implosion secara instan."],
-["Phoveus","EXP","SITUASIONAL","Manfaatkan dash/blink musuh untuk mempercepat cooldown dan melompat menghantam target.","Hindari komposisi banyak dash saat melawan Phoveus; pakai hero berjalan/sustain murni."],
-["Minsitthar","ROAM","SITUASIONAL","Tarik carry musuh dengan Spear of Glory lalu kurung dalam arena King's Calling.","Gunakan hero jarak jauh tanpa dash (Layla, Xavier, Gord) dari luar lingkaran arena."],
-["Diggie","ROAM","SITUASIONAL","Simpan Time Journey khusus untuk menghapus seluruh efek CC area musuh.","Pancing Time Journey keluar terlebih dahulu sebelum melepaskan combo CC utama tim."],
-["Khufra","ROAM","SITUASIONAL","Gunakan Tyrant's Revenge lalu ubah menjadi Bouncing Ball untuk memblokir dash.","Hindari menekan skill dash saat Khufra memantul menjadi bola."],
-["Lolita","ROAM","SITUASIONAL","Aktifkan Guardian's Bulwark untuk memantulkan proyektil Marksman dan Mage.","Hentikan perisai memakai CC ringan dari samping dan jangan spam proyektil ke depan."],
-["Esmeralda","EXP","SITUASIONAL","Ubah shield musuh menjadi HP sendiri sambil terus menempel memakai Frostmoon Shield.","Gunakan Dyrroth untuk menghancurkan armor serta pasang anti-heal sejak awal."],
-["Karrie","GOLD","SITUASIONAL","Picu pasif Lightwheel Mark setiap 5 serangan untuk True Damage berbasis HP maksimal.","Beli Dominance Ice untuk memperlambat attack speed dan habisi dengan burst mage jauh."],
-["Valir","MID","SITUASIONAL","Gunakan Vengeance Flame untuk melepas CC lalu dorong musuh dengan Searing Torrent.","Gunakan assassin flanker cepat dari samping agar tidak terdorong."],
-["Estes","ROAM","SITUASIONAL","Jaga jarak antar rekan agar rantai Blessing of Moon Goddess memulihkan HP tim.","Wajib beli Dominance Ice + Glowing Wand serta gunakan burst area seperti Luo Yi."],
-["Baxia","JUNGLE","SITUASIONAL","Bergerak cepat melintasi lane menggunakan Baxia-Shield Unity sambil memotong regen.","Gunakan Karrie atau Lunox dengan damage persentase HP untuk menembus pasifnya."],
-["Luo Yi","MID","SITUASIONAL","Tabrakkan tanda Yin dan Yang antar hero musuh untuk memicu stun berantai.","Jaga jarak antar rekan setim saat terkena tanda Yin/Yang di atas kepala."],
-["Franco","ROAM","SITUASIONAL","Sembunyi di semak jalur rotasi untuk menarik carry lalu kunci dengan Bloody Hunt.","Berdiri di balik minion atau frontliner tebal dan pilih Diggie / Purify."],
-["Kaja","ROAM","SITUASIONAL","Gunakan Flicker + Divine Judgment untuk menculik dan menyeret target prioritas.","Gunakan frontliner tebal untuk menahan garis depan atau Diggie untuk membersihkan efek."],
-["Wanwan","GOLD","SITUASIONAL","Hancurkan seluruh titik lemah (Weakness) untuk membuka penerbangan Crossbow of Tang.","Gunakan Phoveus, Khufra, atau beli Winter Crown saat Wanwan terbang."],
-["Atlas","ROAM","SITUASIONAL","Gunakan Perfect Match + Flicker lalu banting massal memakai Fatal Links.","Wajib pilih Diggie atau siapkan Purify untuk melepaskan rantai Fatal Links."]
-  ,["Zilong","EXP","NON-META","Sembunyi di semak untuk split push turret sepi atau menculik Marksman setelah CC habis.","Beli Blade Armor / Wind of Nature dan simpan 1 skill CC instan saat Zilong masuk."],
-["Layla","GOLD","NON-META","Manfaatkan jangkauan tembak terjauh di late game sambil menjaga jarak di belakang tank.","Gunakan assassin mobile (Ling, Hayabusa, Joy) untuk langsung menerobos lini belakang."],
-["Miya","GOLD","NON-META","Gunakan Hidden Moonlight untuk menghapus CC lalu muncul dari samping.","Beli Wind of Nature saat Miya menghilang dan kunci memakai burst mage seperti Eudora."],
-["Alucard","JUNGLE","NON-META","Masuk setelah skill stun musuh terpakai untuk memaksimalkan lifesteal.","Kunci dengan CC keras (Franco, Kaja, Khufra) dan wajib pasang Dominance Ice."],
-["Eudora","MID","NON-META","Tunggu di semak jalur rotasi dan lepaskan combo 2-3-1 untuk burst instan.","Beli Athena's Shield atau Rose Gold Meteor serta cek semak pakai skill."],
-["Saber","JUNGLE","NON-META","Incar Jungler atau Marksman yang terpisah menggunakan Triple Sweep.","Beli Antique Cuirass atau Wind of Nature/Winter Crown sebelum Saber melompat."],
-["Aldous","EXP","NON-META","Fokus mengumpulkan stack Soul Steal dari minion di early game.","Tekan lane Aldous sejak menit pertama agar stack lambat dan beli Wind of Nature."],
-["Sun","EXP","NON-META","Gunakan bayangan Doppelganger untuk mengecoh skill dan push turret cepat.","Pakai hero area (X.Borg, Terizla, Ruby) dan item anti-heal untuk menyapu bayangan."],
-["Argus","EXP","NON-META","Aktifkan Eternal Evil tepat saat HP hampir habis untuk kebal kematian 4 detik.","Kite dan mundur selama 4 detik saat sayap kebal aktif, lalu habisi setelahnya."],
-["Gord","MID","NON-META","Lemparkan Mystic Projectile untuk stun lalu sapu area lurus memakai Mystic Gush.","Manfaatkan assassin flanker dari samping karena Gord tidak memiliki skill dash."],
-["Nana","MID","NON-META","Lempar Molina Smooch untuk mengubah musuh menjadi boneka dan membatalkan inisiasi.","Pancing pasif Molina keluar terlebih dahulu sebelum all-in dan hindari berdempetan."],
-["Odette","MID","NON-META","Gunakan Flicker saat menyalurkan Swan Song untuk reposisi ke tengah teamfight.","Simpan skill airborne, knock-up, atau suppress untuk langsung memutus Swan Song."],
-["Hanabi","GOLD","NON-META","Pertahankan shield agar kebal efek CC sambil memantulkan serangan dasar.","Jangan mengandalkan CC biasa saat shield aktif; pecahkan dengan burst murni."],
-["Yin","JUNGLE","NON-META","Culik hero empuk ke dalam domain My Turn untuk duel 1v1.","Beli Wind of Nature atau Winter Crown untuk bertahan hidup selama 8 detik."],
-["Lesley","GOLD","NON-META","Manfaatkan kamuflase untuk menembakkan peluru True Damage kritikal lalu mundur.","Beli Twilight Armor untuk meredam True Damage kritikal dan serang jarak dekat."],
-["Balmond","JUNGLE","NON-META","Gunakan Cyclone Sweep untuk clear jungle cepat dan amankan objektif.","Pasang Sea Halberd / Dominance Ice untuk memotong pemulihan HP dari pasifnya."]
+["Lukas","EXP","META","Kumpulkan Resolve lewat serangan agar wujud Beast bertahan lebih lama untuk mendominasi duel jarak dekat.","Pasang anti-heal sejak awal dan hindari lorong sempit saat Lukas berubah menjadi Beast."],
+["Obsidia","GOLD","META","Jaga jarak tembak optimal untuk menumpuk pasif penetrasi dan gunakan dash untuk reposisi saat diver mendekat.","Lakukan gank bertubi-tubi sebelum menit ke-5 dan beli Blade Armor + Dominance Ice."],
+["Zetian","MID","META","Buka serangan area jarak jauh dari lini belakang sambil menjaga jarak aman dengan skill knock-back.","Gunakan assassin flanker mobile (Ling, Fanny, Lancelot) untuk menerobos langsung ke lini belakang."],
+["Veldora","JUNGLE","META","Masuk ke teamfight setelah CC utama musuh keluar untuk memaksimalkan reset eksekusi beruntun.","Kunci pergerakan memakai Khufra atau Minsitthar dan pasang Antique Cuirass / Winter Crown."],
+["Fanny","JUNGLE","META","Gunakan kombinasi kabel cepat untuk masuk-keluar tebing sekaligus memicu pasif Prey Mark.","Invade buff ungu sejak menit pertama dan kunci dengan Khufra, Minsitthar, Franco, atau Saber."],
+["Hayabusa","JUNGLE","META","Tinggalkan bayangan Quad Shadow di tempat aman sebelum masuk dengan Ougi: Shadow Kill lalu kembali.","Beli Winter Crown atau Wind of Nature saat ulti aktif dan berdiri di tengah gelombang minion."],
+["Ling","JUNGLE","META","Lompat antar dinding untuk mencari sudut flank ke lini belakang dan gunakan Tempest of Blades untuk kebal sesaat.","Rusuh buff ungu di early game dan kunci dengan Minsitthar, Kaja, atau Khufra."],
+["Chip","ROAM","META","Pasang portal jaringan di semak sekitar Turtle/Lord untuk memanggil 4 rekan tim secara mendadak.","Waspadai tanda portal di semak objektif dan siapkan skill CC area (Atlas, Tigreal, Terizla)."],
+["Mathilda","ROAM","META","Tarik rekan setim keluar dari bahaya memakai Guiding Wind atau terbang inisiasi dengan Circling Eagle.","Gunakan Minsitthar untuk melarang dash atau Esmeralda untuk menyerap seluruh shield Mathilda."],
+["Yu Zhong","EXP","META","Picu 5 stack Sha Residue pada banyak musuh sekaligus untuk menghisap HP besar-besaran saat masuk mode Black Dragon.","Beli Dominance Ice / Sea Halberd dan jangan berdiri berdekatan saat Yu Zhong mendarat."],
+["Beatrix","GOLD","META","Ganti senjata sesuai situasi: Wesker (shotgun) untuk jarak dekat dan Renner/Bennett untuk poke jarak jauh.","Perhatikan ikon senjata di atas kepala Beatrix sebelum mendekat dan beli Antique Cuirass."],
+["Harith","GOLD","META","Spam Chrono Dash di atas Zaman Force untuk mendapatkan shield tanpa henti dan cooldown singkat.","Gunakan Minsitthar, Phoveus, atau Esmeralda untuk menghukum setiap dash dan menyerap shield."],
+["Julian","JUNGLE","META","Gunakan 2 skill berbeda lalu akhiri dengan skill ke-3 yang diperkuat (Enhanced) di level 3 untuk power spike terkuat.","Beli Athena's Shield / Radiant Armor dan hindari duel jarak dekat saat Julian mencapai level 3."],
+["Fredrinn","JUNGLE","META","Simpan energi kristal abu-abu dari damage yang diterima lalu lepaskan Appraiser's Wrath saat HP rendah.","Gunakan Karrie, Valir, atau X.Borg yang mengikis HP tebal serta jaga jarak saat kristal abu-abu penuh."],
+["Valentina","MID","META","Curi ultimate terbaik musuh dan manfaatkan dash ganda untuk poke agresif.","Hindari memilih hero dengan ultimate teamfight besar tanpa perlindungan atau tekan Valentina di early."],
+["Tigreal","ROAM","META","Kombinasikan Flicker + Implosion untuk menarik banyak musuh sekaligus lalu dorong dengan Sacred Hammer.","Pilih Diggie atau bawa Purify untuk membatalkan tarikan Implosion secara instan."],
+["Phoveus","EXP","SITUASIONAL","Manfaatkan setiap skill dash atau blink musuh untuk mempercepat cooldown dan melompat menghantam target.","Hindari membawa komposisi banyak dash saat melawan Phoveus; pakai hero berjalan/sustain murni."],
+["Minsitthar","ROAM","SITUASIONAL","Tarik carry musuh dengan Spear of Glory lalu kurung dalam arena King's Calling agar semua skill dash mati.","Gunakan hero jarak jauh tanpa dash (Layla, Xavier, Gord) untuk menembak dari luar lingkaran arena."],
+["Diggie","ROAM","SITUASIONAL","Simpan Time Journey khusus untuk menghapus seluruh efek CC area musuh dan memberi shield besar.","Pancing Time Journey keluar terlebih dahulu sebelum melepaskan combo CC utama tim."],
+["Khufra","ROAM","SITUASIONAL","Gunakan Tyrant's Revenge dari luar penglihatan lalu ubah menjadi Bouncing Ball untuk memblokir semua dash.","Hindari menekan skill dash saat Khufra memantul menjadi bola; gunakan skill blink non-dash."],
+["Lolita","ROAM","SITUASIONAL","Aktifkan perisai Guardian's Bulwark untuk memantulkan seluruh proyektil Marksman dan Mage ke arah lawan.","Hentikan perisai memakai CC ringan dari samping dan jangan menembakkan proyektil ke depan perisai."],
+["Esmeralda","EXP","SITUASIONAL","Ubah shield musuh menjadi HP milik sendiri sambil terus menempel menggunakan Frostmoon Shield.","Gunakan Dyrroth untuk menghancurkan armor serta pasang anti-heal sejak item pertama."],
+["Karrie","GOLD","SITUASIONAL","Picu pasif Lightwheel Mark setiap 5 serangan untuk menghasilkan True Damage berdasarkan persentase HP maksimal musuh.","Beli Dominance Ice untuk memperlambat attack speed Karrie dan habisi dengan burst mage jauh."],
+["Valir","MID","SITUASIONAL","Gunakan Vengeance Flame untuk melepas CC lalu dorong mundur seluruh frontliner musuh dengan Searing Torrent.","Gunakan assassin flanker cepat dari samping agar tidak terdorong."],
+["Estes","ROAM","SITUASIONAL","Jaga jarak antar rekan agar rantai Blessing of Moon Goddess memulihkan HP seluruh tim secara terus-menerus.","Wajib beli Dominance Ice + Glowing Wand serta gunakan hero burst area seperti Luo Yi atau Atlas."],
+["Baxia","JUNGLE","SITUASIONAL","Bergerak cepat melintasi lane menggunakan Baxia-Shield Unity sambil memotong regen lawan lewat pasif.","Gunakan Karrie atau Lunox dengan damage persentase HP untuk menembus pertahanan pasif Baxia."],
+["Luo Yi","MID","SITUASIONAL","Tabrakkan tanda Yin dan Yang antar hero musuh untuk memicu reaksi ledakan stun berantai.","Jaga jarak antar rekan setim saat terkena tanda Yin/Yang di atas kepala."],
+["Franco","ROAM","SITUASIONAL","Sembunyi di semak jalur rotasi untuk menarik carry dengan Iron Hook lalu kunci mutlak dengan Bloody Hunt.","Berdiri di balik minion atau frontliner tebal dan pilih Diggie / Purify."],
+["Kaja","ROAM","SITUASIONAL","Gunakan Flicker + Divine Judgment untuk menculik dan menyeret hero paling licin musuh ke arah tim.","Gunakan frontliner tebal untuk menahan garis depan atau Diggie untuk membersihkan efek."],
+["Wanwan","GOLD","SITUASIONAL","Hancurkan seluruh titik lemah (Weakness) di sekitar tubuh lawan untuk membuka penerbangan Crossbow of Tang.","Gunakan Phoveus, Khufra, atau beli Winter Crown saat Wanwan terbang menembak."],
+["Atlas","ROAM","SITUASIONAL","Gunakan Perfect Match + Flicker untuk membekukan musuh lalu banting massal memakai Fatal Links.","Wajib pilih Diggie atau siapkan Purify untuk langsung melepaskan rantai Fatal Links."]
+  ,["Zilong","EXP","NON-META","Sembunyi di semak untuk melakukan split push turret sepi atau menculik Marksman setelah CC musuh habis.","Beli Blade Armor / Wind of Nature dan simpan 1 skill CC instan saat Zilong berlari masuk."],
+["Layla","GOLD","NON-META","Manfaatkan jangkauan tembak terjauh di late game sambil terus menjaga jarak maksimal di belakang tank.","Gunakan assassin mobile (Ling, Hayabusa, Joy) untuk langsung menerobos ke lini belakang."],
+["Miya","GOLD","NON-META","Gunakan Hidden Moonlight untuk menghapus CC lalu muncul dari samping dengan kecepatan serangan maksimal.","Beli Wind of Nature saat Miya menghilang dan kunci memakai burst mage seperti Eudora."],
+["Alucard","JUNGLE","NON-META","Masuk setelah skill stun musuh terpakai untuk memaksimalkan lifesteal dari Fission Wave.","Kunci dengan CC keras (Franco, Kaja, Khufra) dan wajib pasang Dominance Ice."],
+["Eudora","MID","NON-META","Tunggu di semak jalur rotasi dan lepaskan combo 2-3-1 untuk mengeliminasi 1 target secara instan.","Beli Athena's Shield atau Rose Gold Meteor serta cek semak pakai skill sebelum lewat."],
+["Saber","JUNGLE","NON-META","Incar Jungler atau Marksman musuh yang terpisah menggunakan Orbiting Swords + Triple Sweep.","Beli Antique Cuirass atau Wind of Nature/Winter Crown sebelum Saber melompat."],
+["Aldous","EXP","NON-META","Fokus mengumpulkan stack Soul Steal dari minion di early game sebelum ikut teamfight late game.","Tekan lane Aldous sejak menit pertama agar stack lambat dan beli Wind of Nature."],
+["Sun","EXP","NON-META","Gunakan bayangan Doppelganger untuk mengecoh skill musuh dan menghancurkan turret dengan cepat.","Pakai hero area (X.Borg, Terizla, Ruby) dan item anti-heal untuk menyapu bayangan."],
+["Argus","EXP","NON-META","Aktifkan Eternal Evil tepat saat HP hampir habis untuk mendapatkan 4 detik kebal kematian.","Kite dan mundur selama 4 detik saat sayap kebal aktif, lalu habisi begitu durasinya habis."],
+["Gord","MID","NON-META","Lemparkan Mystic Projectile untuk stun lalu sapu area lurus memakai Mystic Gush dari jarak aman.","Manfaatkan assassin flanker dari samping karena Gord tidak memiliki skill dash."],
+["Nana","MID","NON-META","Lempar Molina Smooch untuk mengubah musuh menjadi boneka dan membatalkan inisiasi lawan.","Pancing pasif Molina keluar terlebih dahulu sebelum all-in dan hindari berdempetan."],
+["Odette","MID","NON-META","Gunakan Flicker saat menyalurkan Swan Song untuk reposisi ke tengah teamfight tanpa membatalkan ulti.","Simpan skill airborne, knock-up, atau suppress untuk langsung memutus Swan Song."],
+["Hanabi","GOLD","NON-META","Pertahankan shield agar kebal terhadap seluruh efek CC sambil memantulkan serangan dasar ke banyak target.","Jangan mengandalkan CC biasa saat shield aktif; pecahkan shield dengan burst damage murni."],
+["Yin","JUNGLE","NON-META","Culik hero paling empuk ke dalam domain My Turn untuk duel 1v1 dan keluar dalam wujud Lieh.","Beli Wind of Nature atau Winter Crown untuk bertahan hidup selama 8 detik di dalam domain."],
+["Lesley","GOLD","NON-META","Manfaatkan kamuflase Master of Camouflage untuk menembakkan peluru True Damage kritikal lalu mundur.","Beli Twilight Armor untuk meredam True Damage kritikal dan serang dengan burst jarak dekat."],
+["Balmond","JUNGLE","NON-META","Gunakan Cyclone Sweep untuk membersihkan jungle cepat dan amankan objektif memakai Lethal Counter.","Pasang Sea Halberd / Dominance Ice untuk memotong pemulihan HP dari pasifnya."]
 ];
   const BLD={
 GOLD:{std:["Swift Boots","Haas's Claws","Berserker's Fury","Malefic Gun","Windtalker","Rose Gold Meteor"],brs:["Tough Boots","Haas's Claws","Rose Gold Meteor","Wind of Nature","Malefic Roar","Immortality"],tnk:["Swift Boots","Corrosion Scythe","Demon Hunter Sword","Golden Staff","Malefic Roar","Sea Halberd"],hel:["Swift Boots","Sea Halberd","Haas's Claws","Berserker's Fury","Malefic Gun","Wind of Nature"],cc:["Tough Boots","Haas's Claws","Windtalker","Rose Gold Meteor","Malefic Gun","Immortality"],snw:["Swift Boots","Sky Piercer","Berserker's Fury","Great Dragon Spear","Malefic Gun","Blade of Despair"],def:["Tough Boots","Wind of Nature","Haas's Claws","Malefic Gun","Rose Gold Meteor","Immortality"]},
@@ -310,13 +281,13 @@ let ep=0,tm=[],rf=[],sec=0,run=0,bk=0,rk=0,drag=null,moved=0,swapId=null;
 const thp={exp:100,mid:100,gold:100};
 const ROLE_ICO={EXP:"🛡️",JUNGLE:"🗡️",MID:"🔮",GOLD:"🏹",ROAM:"💠"};
 const INIT=[
-  {id:"be",t:"blue",r:"EXP",h:"Lukas",x:165,y:105,a:1},{id:"bj",t:"blue",r:"JUNGLE",h:"Suyou",x:210,y:195,a:1},{id:"bm",t:"blue",r:"MID",h:"Zhuxin",x:255,y:235,a:1},{id:"bg",t:"blue",r:"GOLD",h:"Obsidia",x:355,y:345,a:1},{id:"br",t:"blue",r:"ROAM",h:"Kalea",x:295,y:255,a:1},
-  {id:"re",t:"red",r:"EXP",h:"Yu Zhong",x:365,y:65,a:1},{id:"rj",t:"red",r:"JUNGLE",h:"Veldora",x:375,y:155,a:1},{id:"rm",t:"red",r:"MID",h:"Zetian",x:335,y:185,a:1},{id:"rg",t:"red",r:"GOLD",h:"Beatrix",x:495,y:215,a:1},{id:"rr",t:"red",r:"ROAM",h:"Chip",x:355,y:195,a:1}
+  {id:"be",t:"blue",r:"EXP",h:"Lukas",x:85,y:155,a:1},{id:"bj",t:"blue",r:"JUNGLE",h:"Suyou",x:155,y:295,a:1},{id:"bm",t:"blue",r:"MID",h:"Zhuxin",x:225,y:375,a:1},{id:"bg",t:"blue",r:"GOLD",h:"Obsidia",x:435,y:535,a:1},{id:"br",t:"blue",r:"ROAM",h:"Kalea",x:265,y:345,a:1},
+  {id:"re",t:"red",r:"EXP",h:"Yu Zhong",x:345,y:65,a:1},{id:"rj",t:"red",r:"JUNGLE",h:"Veldora",x:445,y:255,a:1},{id:"rm",t:"red",r:"MID",h:"Zetian",x:375,y:225,a:1},{id:"rg",t:"red",r:"GOLD",h:"Beatrix",x:535,y:425,a:1},{id:"rr",t:"red",r:"ROAM",h:"Chip",x:335,y:265,a:1}
 ];
 let toks=JSON.parse(JSON.stringify(INIT));
 const stop=()=>{ep++;tm.forEach(clearTimeout);tm=[];rf.forEach(cancelAnimationFrame);rf=[];lord.style.display="none";};
 const later=(f,d)=>{const e=ep;tm.push(setTimeout(()=>{if(e===ep)f();},d));};
-const explain=(title,text)=>{expBox.querySelector("b").textContent="💡 "+title;expTxt.textContent=text;};
+const explain=(title,text,secret="")=>{expBox.querySelector("b").textContent="💡 "+title;expTxt.textContent=text;if(secret)secTxt.innerHTML=secret;};
 const clm=(v,a,b)=>Math.max(a,Math.min(b,v));
 function switchTab(n){[1,2].forEach(i=>{document.getElementById("tabBtn"+i).classList.toggle("active",i===n);document.getElementById("pane"+i).classList.toggle("active",i===n);});}
 function draw(){
@@ -325,18 +296,18 @@ function draw(){
     const g=document.createElementNS("http://www.w3.org/2000/svg","g");
     g.setAttribute("transform",`translate(${t.x},${t.y})`);if(!t.a)g.style.opacity=".35";
     const fill=t.t==="blue"?"#1d4ed8":"#b91c1c",stroke=t.t==="blue"?"#93c5fd":"#fca5a5";
-    g.innerHTML=`<ellipse cx="0" cy="11" rx="14" ry="6" fill="#000" opacity=".4"/><circle r="17" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/><text y="-4" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="bold">${t.a?ROLE_ICO[t.r]+t.r:"💀DEAD"}</text><text y="7" text-anchor="middle" fill="#fde68a" font-size="7.5" font-weight="bold">${t.h.slice(0,8)}</text>`;
+    g.innerHTML=`<ellipse cx="0" cy="13" rx="15" ry="6" fill="#000" opacity=".45"/><circle r="19" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/><text y="-4" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">${t.a?ROLE_ICO[t.r]+t.r:"💀DEAD"}</text><text y="8" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="bold">${t.h.slice(0,8)}</text>`;
     g.onpointerdown=e=>{e.stopPropagation();drag=t.id;moved=0;map.style.touchAction="none";};
     L.appendChild(g);
   });
 }
-window.onpointermove=e=>{if(!drag)return;moved=1;const r=map.getBoundingClientRect(),t=toks.find(x=>x.id===drag);if(t){t.x=clm((e.clientX-r.left)/r.width*600,60,540);t.y=clm((e.clientY-r.top)/r.height*420,40,380);draw();}};
+window.onpointermove=e=>{if(!drag)return;moved=1;const r=map.getBoundingClientRect(),t=toks.find(x=>x.id===drag);if(t){t.x=clm((e.clientX-r.left)/r.width*600,35,565);t.y=clm((e.clientY-r.top)/r.height*600,35,565);draw();}};
 window.onpointerup=()=>{if(!drag)return;const id=drag;drag=null;map.style.touchAction="pan-y";if(!moved){const t=toks.find(x=>x.id===id);swapId=id;pTit.textContent=`Ganti ${t.r} (${t.t.toUpperCase()})`;pSel.value=t.h;pop.classList.add("open");}};
 function doSwap(){const t=toks.find(x=>x.id===swapId);if(t){t.h=pSel.value;t.a=1;draw();explain("Pion Diperbarui",`${t.h} (${DB[t.h].t}) dipasang di posisi ${t.r}.`);}pop.classList.remove("open");}
 function inspectFromPop(){const h=pSel.value;doSwap();switchTab(2);tierFilter.value="ALL";filterHeroes();hSel.value=h;updHero();}
 function move90(trg,dur=750){
   const e=ep,st={},v=document.getElementById("vec");v.innerHTML="";
-  toks.forEach(t=>{if(trg[t.id]&&t.id!==drag){st[t.id]={x:t.x,y:t.y};v.innerHTML+=`<line x1="${t.x}" y1="${t.y}" x2="${trg[t.id].x}" y2="${trg[t.id].y}" stroke="${t.t==="red"?"#f87171":"#38bdf8"}" stroke-width="2.5" stroke-dasharray="6,4"/>`;}});
+  toks.forEach(t=>{if(trg[t.id]&&t.id!==drag){st[t.id]={x:t.x,y:t.y};v.innerHTML+=`<line x1="${t.x}" y1="${t.y}" x2="${trg[t.id].x}" y2="${trg[t.id].y}" stroke="${t.t==="red"?"#f87171":"#38bdf8"}" stroke-width="3" stroke-dasharray="6,4"/>`;}});
   const t0=performance.now(),stepMs=1000/90;let last=t0;
   function frame(now){
     if(e!==ep)return;
@@ -350,43 +321,57 @@ function move90(trg,dur=750){
   }
   rf.push(requestAnimationFrame(frame));
 }
+function autoProFull(){
+  stop();toks=JSON.parse(JSON.stringify(INIT));draw();
+  const steps=[
+    {t:0,m:"00:25 — Tahap 1: Vision Semak River & Bantu Mid Wave 1",d:"Roamer membuka semak tengah agar Midlaner bisa menghabiskan minion pertama lebih cepat daripada Mage musuh, sementara Jungler mulai dari Purple Buff (berlawanan dengan Gold Lane).",s:"<b>Basic Rahasia #1:</b> Pemain publik sering salah dengan langsung menjaga Gold Lane dari detik ke-0. Pro player selalu bantu Mid dulu karena siapa yang menang Mid wave-1 berhak menguasai sungai!",p:{be:{x:115,y:105},bj:{x:155,y:245},bm:{x:275,y:315},br:{x:285,y:285},bg:{x:445,y:535},re:{x:285,y:65},rj:{x:435,y:195},rm:{x:335,y:255},rr:{x:320,y:270},rg:{x:535,y:395}}},
+    {t:2800,m:"01:30 — Tahap 2: Level 4 Spike & Rotasi Gank Gold Lane",d:"Jungler selesai mengambil Orange Buff tepat di level 4, lalu bersama Roamer dan Midlaner melakukan gank 4v2 ke Gold Lane musuh untuk merontokkan shield turret.",s:"<b>Basic Rahasia #2:</b> Midlaner harus hilang dari pandangan musuh (masuk semak belakang) tepat setelah wave bersih agar side lane musuh tidak bisa menebak arah rotasi.",p:{be:{x:155,y:85},bj:{x:445,y:485},bm:{x:465,y:465},br:{x:495,y:455},bg:{x:495,y:515},re:{x:265,y:65},rj:{x:345,y:215},rm:{x:485,y:385},rr:{x:515,y:405},rg:{x:535,y:415}}},
+    {t:5600,m:"02:00 — Tahap 3: Setup Kontes Turtle Pertama",d:"Roam dan Mid mengamankan posisi semak river dekat pit Turtle lebih dulu. EXP Lane merapat menutup jalur masuk Jungler musuh.",s:"<b>Basic Rahasia #3:</b> Jangan langsung memukul Turtle jika belum menguasai semak sekitar. Pro player selalu zoning (mengusir) Jungler musuh menjauh dari pit sebelum Retribution dipakai.",p:{be:{x:165,y:145},bj:{x:205,y:175},bm:{x:245,y:205},br:{x:230,y:165},bg:{x:455,y:535},re:{x:245,y:115},rj:{x:265,y:145},rm:{x:295,y:175},rr:{x:255,y:135},rg:{x:535,y:385}}},
+    {t:8400,m:"06:30 — Tahap 4: Snowball Invade & Kunci 2 Buff Musuh",d:"Setelah unggul gold dari Turtle dan turret luar, tim biru masuk menguasai area jungle atas musuh untuk merampas buff dan memaksa lawan terkurung di base.",s:"<b>Basic Rahasia #4:</b> Saat menang, jangan buru-buru menabrak turret high-ground tanpa Lord karena bisa memberi <i>shut-down gold</i>. Cukup rampas semua monster hutan musuh!",p:{be:{x:265,y:65},bj:{x:385,y:195},bm:{x:345,y:235},br:{x:365,y:175},bg:{x:495,y:415},re:{x:335,y:65},rj:{x:445,y:155},rm:{x:415,y:195},rr:{x:405,y:175},rg:{x:535,y:345}}},
+    {t:11200,m:"10:00 — Tahap 5: Formasi 1-3-1 Split Push & Pancing Lord",d:"EXP dan Gold menekan dua jalur samping bersamaan sementara 3 hero tengah memancing Lord. Jika musuh menjaga lane, Lord diambil gratis.",s:"<b>Basic Rahasia #5:</b> Sinkronkan posisi gelombang minion di 3 lane sebelum Lord berjalan agar 3 turret musuh diserang secara bersamaan!",p:{be:{x:335,y:65},bj:{x:395,y:385},bm:{x:375,y:365},br:{x:385,y:405},bg:{x:525,y:325},re:{x:365,y:65},rj:{x:435,y:365},rm:{x:425,y:345},rr:{x:415,y:385},rg:{x:535,y:285}}},
+    {t:14000,m:"13:30 — Tahap 6: Kawal Lord & Straight Push Base",d:"Lord berjalan di jalur terlemah bersama seluruh tim untuk menghancurkan turret inhibitor dan menyelesaikan pertandingan.",s:"<b>Basic Rahasia #6:</b> Saat Lord menabrak base, fokus pukul Base Crystal atau zona belakang turret—jangan terpancing mengejar tank musuh ke fountain.",p:{be:{x:485,y:75},bj:{x:525,y:105},bm:{x:485,y:115},br:{x:505,y:95},bg:{x:505,y:125},re:{x:515,y:65},rj:{x:535,y:85},rm:{x:505,y:85},rr:{x:525,y:75},rg:{x:540,y:95}}}
+  ];
+  steps.forEach((st,idx)=>{later(()=>{clk.textContent=st.m.slice(0,5);explain(st.m,st.d,st.s);move90(st.p,850);if(idx===5){lord.style.display="block";lord.setAttribute("transform","translate(85,-275)");}},st.t);});
+}
 function runScenario(){
   stop();const s=scnSel.value;
-  if(s==="early_turtle"){
-    explain("Early 02:00: Setup Kontes Turtle","Roam & Mid menguasai area sungai atas lebih dulu untuk zoning Jungler musuh, EXP merapat membantu, sementara Gold Lane menjaga lane bawah agar aman.");
-    move90({be:{x:215,y:115},bj:{x:235,y:135},bm:{x:265,y:150},br:{x:250,y:125},bg:{x:385,y:325},re:{x:275,y:105},rj:{x:295,y:125},rm:{x:315,y:145},rr:{x:285,y:115},rg:{x:485,y:215}});
+  if(s==="basic_vision"){
+    explain("Basic Rahasia: Buka Semak River & Bantu Mid Wave 1","Roamer langsung menuju semak tengah sungai untuk membuka posisi Mage/Roam musuh, lalu membantu Midlaner membersihkan minion pertama lebih cepat.","<b>Kenapa orang jarang tahu?</b> Banyak Roamer langsung ke Gold Lane dari menit 00:00, akibatnya Midlaner kalah rotasi dan Jungler kita mudah dirusuh!");
+    move90({be:{x:115,y:105},bj:{x:155,y:245},bm:{x:275,y:315},br:{x:290,y:280},bg:{x:445,y:535},re:{x:285,y:65},rj:{x:435,y:195},rm:{x:335,y:255},rr:{x:320,y:270},rg:{x:535,y:395}});
+  }else if(s==="basic_path"){
+    explain("Basic Rahasia: Pathing Buff Berlawanan Menuju Gold","Jungler memulai dari Purple Buff atas menuju Orange Buff bawah agar tepat saat mencapai level 4 di menit 01:40 posisinya sudah berada di dekat Gold Lane.","<b>Kenapa penting?</b> Kalau kamu mulai dari buff yang searah dengan Gold Lane, saat level 4 kamu malah berakhir di EXP Lane dan Goldlaner timmu bakal kena gank duluan.");
+    move90({bj:{x:155,y:245},rj:{x:435,y:195}});later(()=>move90({bj:{x:185,y:415},rj:{x:455,y:355}}),800);
+  }else if(s==="basic_freeze"){
+    explain("Basic Rahasia: Freeze Minion & Zoning EXP/Gold","Saat unggul duel di lane, EXP & Gold berhenti memukul minion dan hanya mengambil <i>last-hit</i> sambil berdiri di depan minion musuh agar lawan tidak mendapat XP maupun Gold.","<b>Efeknya:</b> Tanpa perlu membunuh lawan, kamu bisa unggul 1.000 gold dan 2 level hanya dalam 3 menit!");
+    move90({be:{x:225,y:68},bg:{x:525,y:455},re:{x:295,y:65},rg:{x:535,y:365}});
+  }else if(s==="early_turtle"){
+    explain("Early 02:00: Setup Kontes Turtle","Roam & Mid menguasai area sungai atas dekat Turtle lebih dulu untuk zoning Jungler musuh, EXP merapat membantu, sementara Gold Lane tetap aman farming di bawah.","<b>Tips Pro:</b> Perhatikan posisi Jungler musuh; jika kalah jumlah, Jungler jangan masuk ke pit sebelum CC utama lawan keluar.");
+    move90({be:{x:165,y:145},bj:{x:205,y:175},bm:{x:245,y:205},br:{x:230,y:165},bg:{x:445,y:535},re:{x:245,y:115},rj:{x:265,y:145},rm:{x:295,y:175},rr:{x:255,y:135},rg:{x:535,y:395}});
   }else if(s==="win_snowball"){
-    explain("Kondisi MENANG: Freeze Lane & Invade Jungle","Saat unggul gold, jangan paksa tabrak turret tanpa Lord. Roam, Mid & Jungler masuk merampas Buff Oranye/Ungu musuh agar Jungler lawan tertinggal level.");
-    move90({be:{x:285,y:75},bj:{x:345,y:135},bm:{x:335,y:165},br:{x:355,y:125},bg:{x:445,y:255},re:{x:335,y:65},rj:{x:385,y:115},rm:{x:375,y:145},rr:{x:365,y:135},rg:{x:495,y:195}});
+    explain("Kondisi MENANG: Freeze Lane & Invade Jungle","Saat unggul gold, jangan paksa tabrak turret tanpa Lord. Roam, Mid & Jungler masuk merampas Buff musuh agar Jungler lawan tertinggal level.","<b>Disiplin Menang:</b> Kunci 2 buff lawan = musuh kehilangan sumber ekonomi dan dipaksa keluar dari semak gelap.");
+    move90({be:{x:245,y:75},bj:{x:385,y:195},bm:{x:345,y:235},br:{x:365,y:175},bg:{x:475,y:455},re:{x:315,y:65},rj:{x:445,y:155},rm:{x:415,y:195},rr:{x:405,y:175},rg:{x:535,y:355}});
   }else if(s==="win_split"){
-    explain("Kondisi MENANG: 1-3-1 Split Push & Pancing Lord","EXP & Gold menekan 2 jalur luar bersamaan sementara 3 hero tengah memancing Lord. Jika musuh menjaga lane, ambil Lord gratis; jika musuh ke Lord, turret luar runtuh.");
-    move90({be:{x:335,y:62},bj:{x:405,y:275},bm:{x:385,y:265},br:{x:395,y:295},bg:{x:485,y:235},re:{x:355,y:60},rj:{x:435,y:265},rm:{x:425,y:245},rr:{x:420,y:285},rg:{x:495,y:215}});
+    explain("Kondisi MENANG: 1-3-1 Split Push & Pancing Lord","EXP & Gold menekan 2 jalur luar bersamaan sementara 3 hero tengah memancing Lord. Musuh dipaksa memilih antara menjaga lane atau kehilangan Lord.","<b>Syarat 1-3-1:</b> 3 hero di area Lord tidak boleh mati terculik; cukup cicil Lord dan mundur jika 5 musuh datang.");
+    move90({be:{x:315,y:65},bj:{x:395,y:385},bm:{x:375,y:365},br:{x:385,y:405},bg:{x:525,y:325},re:{x:345,y:65},rj:{x:435,y:365},rm:{x:425,y:345},rr:{x:415,y:385},rg:{x:535,y:285}});
   }else if(s==="lose_def"){
-    explain("Kondisi KALAH: High-Ground Defense & Cut Minion","Saat tertinggal jauh, tarik semua hero bertahan di sekitar base/turret dalam untuk membersihkan gelombang minion cepat. Hindari masuk sendirian ke hutan gelap.");
-    move90({be:{x:155,y:235},bj:{x:175,y:265},bm:{x:195,y:250},br:{x:205,y:225},bg:{x:225,y:275},re:{x:215,y:205},rj:{x:255,y:225},rm:{x:275,y:210},rr:{x:245,y:195},rg:{x:295,y:255}});
+    explain("Kondisi KALAH: High-Ground Defense & Cut Minion","Saat tertinggal jauh, tarik semua hero bertahan di sekitar base/turret dalam untuk membersihkan gelombang minion cepat. Hindari masuk sendirian ke hutan gelap.","<b>Kunci Bertahan:</b> Selama gelombang minion musuh habis sebelum masuk turret, musuh tidak bisa mengakhiri game.");
+    move90({be:{x:115,y:415},bj:{x:135,y:465},bm:{x:165,y:435},br:{x:175,y:395},bg:{x:195,y:485},re:{x:195,y:345},rj:{x:235,y:385},rm:{x:265,y:355},rr:{x:225,y:325},rg:{x:295,y:425}});
   }else if(s==="lose_trade"){
-    explain("Kondisi KALAH: Cross-Map Trade (Tukar Objektif)","Ketika 5 hero musuh berkumpul di pit Lord bawah dan tim kita kalah kuat untuk kontes, kirim EXP & Gold mendorong jalur EXP atas untuk mencuri turret/buff.");
-    move90({be:{x:335,y:62},bj:{x:210,y:175},bm:{x:255,y:245},br:{x:275,y:255},bg:{x:335,y:355},re:{x:405,y:275},rj:{x:418,y:285},rm:{x:430,y:265},rr:{x:400,y:295},rg:{x:445,y:280}});
+    explain("Kondisi KALAH: Cross-Map Trade (Tukar Objektif)","Ketika 5 hero musuh berkumpul di pit Lord kanan bawah dan tim kita kalah kuat untuk kontes, kirim EXP & Gold mendorong jalur EXP atas untuk mencuri turret/buff.","<b>Prinsip Trade:</b> Jangan pernah memberi kill gratis di objektif yang mustahil dimenangkan; tukar dengan turret di sisi seberang!");
+    move90({be:{x:315,y:65},bj:{x:165,y:245},bm:{x:225,y:365},br:{x:245,y:375},bg:{x:365,y:535},re:{x:395,y:385},rj:{x:415,y:395},rm:{x:435,y:365},rr:{x:395,y:415},rg:{x:455,y:395}});
   }else{
-    explain("Kondisi KALAH: Bush Trap (Jebakan Semak) Comeback","Kumpulkan 4 hero burst di semak jalur rotasi musuh yang sering dilewati carry sendirian. Satu pickoff pada Jungler/Goldlaner lawan langsung membalikkan tempo.");
-    move90({be:{x:325,y:262},bj:{x:335,y:272},bm:{x:320,y:278},br:{x:340,y:255},bg:{x:365,y:345},re:{x:265,y:125},rj:{x:355,y:215},rm:{x:375,y:195},rr:{x:390,y:185},rg:{x:485,y:205}});
+    explain("Kondisi KALAH: Bush Trap (Jebakan Semak) Comeback","Kumpulkan 4 hero burst di semak jalur rotasi musuh yang sering dilewati carry sendirian. Satu pickoff pada Jungler/Goldlaner lawan langsung membalikkan tempo.","<b>Aturan Bush Trap:</b> Pastikan semak tidak terlihat minion musuh dan simpan skill CC untuk target paling kaya (<i>shut-down gold</i>).");
+    move90({be:{x:295,y:345},bj:{x:305,y:355},bm:{x:290,y:365},br:{x:315,y:335},bg:{x:395,y:535},re:{x:215,y:175},rj:{x:335,y:275},rm:{x:365,y:245},rr:{x:385,y:225},rg:{x:525,y:345}});
   }
 }
-function actBuff(){stop();explain("Jungler Clear Buff","Jungler mengambil Purple Buff lalu Orange Buff menuju level 4 agar siap gank atau kontes Turtle.");move90({bj:{x:195,y:162},rj:{x:345,y:135}});later(()=>move90({bj:{x:255,y:285},rj:{x:405,y:252}}),850);}
-function actGank(){stop();const l=gLane.value,bm=toks[2];explain("Koordinasi Gank 3-Man","Roamer menjemput Midlaner untuk bergerak bersama Jungler menciptakan keunggulan jumlah di "+l.toUpperCase()+" Lane.");move90({br:{x:bm.x-15,y:bm.y+10}});later(()=>{if(l==="gold")move90({br:{x:465,y:235},bm:{x:445,y:245},bj:{x:435,y:265},rr:{x:485,y:205},rm:{x:465,y:195}});else if(l==="exp")move90({br:{x:225,y:95},bm:{x:245,y:105},bj:{x:265,y:115},rr:{x:295,y:75},rj:{x:315,y:85}});else move90({br:{x:325,y:195},bm:{x:310,y:210},bj:{x:295,y:185},rr:{x:365,y:175},rm:{x:375,y:185}});},700);}
-function actInv(){stop();explain("Invade Buff Musuh","Roam dan Jungler masuk mencuri Buff musuh untuk menunda level 4 Jungler lawan.");move90({br:{x:335,y:125},bj:{x:350,y:135},rj:{x:345,y:135}});later(()=>{toks[6].a=0;bk++;document.getElementById("bk").textContent=bk;draw();later(()=>{toks[6].a=1;draw();},3000);},850);}
-function actKill(){stop();const v=toks.find(x=>x.t==="red"&&x.a)||toks[7];explain("Pickoff Target","Menumbangkan "+v.h+" membuka ruang gratis untuk objektif.");move90({bj:{x:v.x-14,y:v.y+8}});later(()=>{v.a=0;bk++;document.getElementById("bk").textContent=bk;draw();later(()=>{v.a=1;draw();},3000);},650);}
-function actWipe(){stop();explain("Wipe Out 5-0","Seluruh musuh tumbang! Segera ambil Lord atau push base.");move90({br:{x:385,y:175},be:{x:370,y:160},bj:{x:405,y:185},bm:{x:365,y:195},bg:{x:385,y:210}});later(()=>{toks.filter(x=>x.t==="red").forEach(x=>x.a=0);bk+=5;document.getElementById("bk").textContent=bk;draw();later(()=>{toks.filter(x=>x.t==="red").forEach(x=>x.a=1);draw();},4000);},900);}
+function actBuff(){stop();explain("Jungler Clear Buff","Jungler mengambil Purple Buff lalu Orange Buff menuju level 4 agar siap gank atau kontes Turtle.");move90({bj:{x:155,y:245},rj:{x:435,y:195}});later(()=>move90({bj:{x:185,y:415},rj:{x:455,y:355}}),850);}
+function actGank(){stop();const l=gLane.value,bm=toks[2];explain("Koordinasi Gank 3-Man","Roamer menjemput Midlaner untuk bergerak bersama Jungler menciptakan keunggulan jumlah di "+l.toUpperCase()+" Lane.");move90({br:{x:bm.x-16,y:bm.y+12}});later(()=>{if(l==="gold")move90({br:{x:505,y:455},bm:{x:475,y:475},bj:{x:465,y:505},rr:{x:535,y:385},rm:{x:515,y:365}});else if(l==="exp")move90({br:{x:175,y:85},bm:{x:205,y:95},bj:{x:235,y:105},rr:{x:285,y:65},rj:{x:315,y:75}});else move90({br:{x:285,y:275},bm:{x:265,y:295},bj:{x:255,y:255},rr:{x:345,y:215},rm:{x:365,y:225}});},700);}
+function actInv(){stop();explain("Invade Buff Musuh","Roam dan Jungler masuk mencuri Buff musuh untuk menunda level 4 Jungler lawan.");move90({br:{x:415,y:185},bj:{x:435,y:195},rj:{x:435,y:195}});later(()=>{toks[6].a=0;bk++;document.getElementById("bk").textContent=bk;draw();later(()=>{toks[6].a=1;draw();},3000);},850);}
+function actKill(){stop();const v=toks.find(x=>x.t==="red"&&x.a)||toks[7];explain("Pickoff Target","Menumbangkan "+v.h+" membuka ruang gratis untuk objektif.");move90({bj:{x:v.x-15,y:v.y+10}});later(()=>{v.a=0;bk++;document.getElementById("bk").textContent=bk;draw();later(()=>{v.a=1;draw();},3000);},650);}
 const weakT=()=>thp.mid<thp.exp&&thp.mid<=thp.gold?"mid":thp.gold<thp.exp?"gold":"exp";
 function hitT(l){thp[l]=Math.max(0,thp[l]-25);document.getElementById("ht-"+l).textContent=thp[l]+"%";document.getElementById("hb-"+l).style.width=thp[l]+"%";}
-function actLord(){stop();const w=weakT(),d={exp:{x:343,y:63},mid:{x:400,y:166},gold:{x:486,y:240}}[w];lord.style.display="block";explain("Lord March ke "+w.toUpperCase(),"Lord berjalan menuju turret terlemah ("+w.toUpperCase()+"). Kawal Lord dan jaga lane lain.");move90({br:{x:d.x-20,y:d.y+15},bg:{x:d.x-30,y:d.y+22},rr:{x:d.x+20,y:d.y-12}});const e=ep,t0=performance.now();(function ml(n){if(e!==ep)return;const p=clm((n-t0)/1100,0,1);lord.setAttribute("transform",`translate(${(d.x-418)*p},${(d.y-285)*p})`);if(p<1)rf.push(requestAnimationFrame(ml));else{thp[w]=0;document.getElementById("ht-"+w).textContent="0%";document.getElementById("hb-"+w).style.width="0%";}})(t0);}
-function actEnd(){stop();explain("Push End Red Base","Fokus hancurkan Base Crystal merah bersama gelombang minion.");move90({br:{x:455,y:95},be:{x:445,y:82},bj:{x:470,y:102},bm:{x:440,y:105},bg:{x:455,y:115}});}
+function actLord(){stop();const w=weakT(),d={exp:{x:325,y:65},mid:{x:385,y:205},gold:{x:535,y:325}}[w];lord.style.display="block";explain("Lord March ke "+w.toUpperCase(),"Lord berjalan menuju turret terlemah ("+w.toUpperCase()+"). Kawal Lord dan jaga lane lain.");move90({br:{x:d.x-22,y:d.y+18},bg:{x:d.x-32,y:d.y+25},rr:{x:d.x+22,y:d.y-15}});const e=ep,t0=performance.now();(function ml(n){if(e!==ep)return;const p=clm((n-t0)/1100,0,1);lord.setAttribute("transform",`translate(${(d.x-415)*p},${(d.y-395)*p})`);if(p<1)rf.push(requestAnimationFrame(ml));else{thp[w]=0;document.getElementById("ht-"+w).textContent="0%";document.getElementById("hb-"+w).style.width="0%";}})(t0);}
 function toggleClk(){run=!run;}setInterval(()=>{if(!run)return;sec+=15;clk.textContent=`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;},1000);
 function resetAll(){stop();pop.classList.remove("open");toks=JSON.parse(JSON.stringify(INIT));bk=rk=sec=0;thp.exp=thp.mid=thp.gold=100;["exp","mid","gold"].forEach(l=>{document.getElementById("ht-"+l).textContent="100%";document.getElementById("hb-"+l).style.width="100%";});document.getElementById("bk").textContent=0;document.getElementById("rk").textContent=0;clk.textContent="00:00";vec.innerHTML="";draw();explain("Peta Di-reset","Semua pion kembali ke posisi awal.");}
 function filterHeroes(){const tf=tierFilter.value,list=NAMES.filter(n=>tf==="ALL"||DB[n].t===tf);hSel.innerHTML=list.map(n=>`<option value="${n}">[${DB[n].t}] ${n} (${DB[n].r})</option>`).join("");updHero();}
-function updHero(){const h=DB[hSel.value],c=cSel.value;if(!h)return;tierBadge.textContent=h.t;tierBadge.className="badge "+(h.t==="META"?"tier-meta":h.t==="SITUASIONAL"?"tier-situ":"tier-non");iGrid.innerHTML=(BLD[h.r][c]||BLD[h.r].std).map((x,i)=>`<div class="slot"><b>Slot ${i+1}</b>${x}</div>`).join("");cBox.innerHTML=`<b style="color:#60a5fa">🎮 Mekanik ${h.n} (${h.r}):</b><br>${h.m}<br><br><b style="color:#f87171">🛡️ Cara Hadapi & Counter ${h.n}:</b><br>${h.c}`;}
-pSel.innerHTML=NAMES.map(n=>`<option value="${n}">[${DB[n].t}] ${n} (${DB[n].r})</option>`).join("");
-filterHeroes();draw();
-</script>
-</body>
-</html>
+function updHero(){const h=DB[hSel.value],c=cSel.value;if(!h)return;tierBadge.textContent=h.t;tierBadge.className="badge "+(h.t==="META"?"tier-meta":h.t==="SITUASIONAL"?"tier-situ":"tier-non");iGrid.innerHTML=(BLD[h.r][c]||BLD[h.r].std).map((x,i)=>`<div class="slot"><b>Slot ${i+1}</b>${x}</div>`).join("");cBox.innerHTML=`<b style="color:#60a5fa">🎮 Mekanik ${h.n} (${h.r}):</b><br>${h.m}<br><br><b style="color:#f87171">🛡️ Cara Hadapi & Counter ${h.n}:</b><br>${h.c}
