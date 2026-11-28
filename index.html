@@ -203,7 +203,7 @@ const later=(f,d)=>{const e=ep;tm.push(setTimeout(()=>{if(e===ep)f();},d));};
 const msg=s=>log.textContent=s;
 const clm=(v,a,b)=>Math.max(a,Math.min(b,v));
 function draw(){
-  toks.forEach(t=>{});const L=document.getElementById("toks");L.innerHTML="";
+  const L=document.getElementById("toks");L.innerHTML="";
   toks.forEach(t=>{
     const g=document.createElementNS("http://www.w3.org/2000/svg","g");
     g.setAttribute("transform",`translate(${t.x},${t.y})`);if(!t.a)g.style.opacity=".35";
