@@ -19,7 +19,7 @@ html,body{margin:0;padding:0;background:radial-gradient(circle at top,#111d38 0%
 .tab-btn{padding:11px 10px;border-radius:11px;border:1px solid #33466e;background:#11192c;color:#cbd5e1;font-weight:800;font-size:.82rem;cursor:pointer;transition:.16s}
 .tab-btn.active{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;border-color:#93c5fd;box-shadow:0 4px 15px rgba(59,130,246,.35)}
 .tab-pane{display:none}.tab-pane.active{display:block}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.grid{grid-template-columns:1.12fr .88fr}}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:900px){.grid{grid-template-columns:1.12fr .88fr}}
 .card{background:linear-gradient(180deg,#131d33,#0e1526);border:1px solid var(--border);border-radius:13px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .card-title{font-weight:800;font-size:.88rem;color:#fde68a;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e2d4a;padding-bottom:6px}
 .map-shell{max-width:560px;margin:auto;border:2px solid #3c5685;border-radius:14px;overflow:hidden;box-shadow:0 0 28px rgba(14,165,233,.22);touch-action:pan-y;background:#0d1b2a;position:relative}
@@ -68,7 +68,7 @@ button:active,button.btn-pressed{transform:scale(.95);filter:brightness(1.3);box
   <button class="tab-btn active" id="tabBtn1" onclick="switchTab(1)">🗺️ TAB 1: PAPAN STRATEGI & AUTO ROTASI PRO</button>
   <button class="tab-btn" id="tabBtn2" onclick="switchTab(2)">⚔️ TAB 2: MEKANIK HERO, COUNTER & ITEM</button>
 </div>
-<!-- ==================== TAB 1: PAPAN STRATEGI MINIMAP ==================== -->
+<!-- ==================== TAB 1: PAPAN STRATEGI ISOMETRIK ==================== -->
 <div class="tab-pane active" id="pane1">
 <div class="grid">
   <div class="card">
@@ -77,27 +77,109 @@ button:active,button.btn-pressed{transform:scale(.95);filter:brightness(1.3);box
       <div><button class="b-green" id="clkBtn" onclick="toggleClk()">▶ Start Jam</button> <button onclick="resetAll()">↺ Reset</button></div>
     </div>
     <div class="map-shell">
-      <svg id="map" viewBox="0 0 600 600">
-        <!-- Fallback Background jika minimap.jpg belum terupload -->
-        <rect width="600" height="600" fill="#16302b"/>
-        <path d="M55 545V75Q55 55 75 55H525M65 535L535 65M75 545H525Q545 545 545 525V75" fill="none" stroke="#475569" stroke-width="24" opacity=".4"/>
-        <path d="M95 95Q300 300 505 505" fill="none" stroke="#0e7490" stroke-width="36" opacity=".55"/>
-        <!-- Gambar Asli Minimap MLBB (Pastikan file minimap.jpg ada di folder sama) -->
-        <image href="minimap.jpg" x="0" y="0" width="600" height="600" preserveAspectRatio="none"/>
-        <!-- Overlay Label Lane & Pit Objektif -->
-        <rect x="115" y="14" width="84" height="20" rx="6" fill="rgba(15,23,42,.85)" stroke="#60a5fa"/>
-        <text x="157" y="28" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="bold">EXP LANE</text>
-        <rect x="405" y="566" width="90" height="20" rx="6" fill="rgba(15,23,42,.85)" stroke="#fbbf24"/>
-        <text x="450" y="580" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold">GOLD LANE</text>
-        <rect x="174" y="178" width="68" height="17" rx="5" fill="rgba(15,23,42,.78)"/>
-        <text x="208" y="190" text-anchor="middle" fill="#67e8f9" font-size="9" font-weight="bold">🐢 TURTLE</text>
-        <rect x="382" y="408" width="62" height="17" rx="5" fill="rgba(15,23,42,.78)"/>
-        <text x="413" y="420" text-anchor="middle" fill="#f0abfc" font-size="9" font-weight="bold">👑 LORD</text>
-                <!-- Layer Garis Arah Rotasi, Lord & Pion Hero -->
+      <svg id="map" viewBox="0 0 600 420">
+        <defs>
+          <linearGradient id="skyIso" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0b1f36"/>
+            <stop offset="55%" stop-color="#0d2a3f"/>
+            <stop offset="100%" stop-color="#07111e"/>
+          </linearGradient>
+          <linearGradient id="dawnLand" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8b9467"/>
+            <stop offset="45%" stop-color="#6e8248"/>
+            <stop offset="100%" stop-color="#5a6b3c"/>
+          </linearGradient>
+          <linearGradient id="riverIso" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#175873"/>
+            <stop offset="50%" stop-color="#2282a3"/>
+            <stop offset="100%" stop-color="#13465e"/>
+          </linearGradient>
+          <radialGradient id="buffPurp">
+            <stop offset="0%" stop-color="#a855f7" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#581c87" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="buffOrng">
+            <stop offset="0%" stop-color="#fb923c" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#9a3412" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Latar Langit & Kedalaman Jurang Land of Dawn -->
+        <rect width="600" height="420" fill="url(#skyIso)"/>
+        <polygon points="300,26 558,196 300,398 42,196" fill="#132238" opacity=".8" transform="translate(0,12)"/>
+
+        <!-- Papan Belah Ketupat Isometrik Utama -->
+        <polygon points="300,22 558,192 300,390 42,192" fill="url(#dawnLand)" stroke="#a3b18a" stroke-width="2.5"/>
+
+        <!-- Area Stone Base Biru (Kiri Bawah) & Merah (Kanan Atas) -->
+        <polygon points="42,192 152,266 210,295 148,342 42,236" fill="#d6d1b1" opacity=".68"/>
+        <polygon points="300,22 458,126 558,192 482,226 368,112" fill="#7c6d5b" opacity=".52"/>
+
+        <!-- 3 Jalur Utama (Gold Lane Atas-Kiri, Mid Tengah, EXP Lane Bawah-Kanan) -->
+        <polygon points="88,162 282,34 310,48 116,178" fill="#b7ba84" opacity=".65"/>
+        <polygon points="148,244 452,144 472,158 168,258" fill="#b7ba84" opacity=".65"/>
+        <polygon points="286,376 518,210 538,224 306,390" fill="#b7ba84" opacity=".65"/>
+
+        <!-- Sungai Diagonal & Dua Kolam Objektif -->
+        <path d="M165,126 C235,162 282,194 338,236 C388,272 425,294 468,308 L448,324 C400,306 358,278 306,240 C252,200 202,168 145,140 Z" fill="url(#riverIso)" opacity=".92"/>
+        <ellipse cx="235" cy="122" rx="38" ry="19" fill="url(#riverIso)" stroke="#38bdf8" stroke-width="1.2"/>
+        <ellipse cx="405" cy="282" rx="38" ry="19" fill="url(#riverIso)" stroke="#38bdf8" stroke-width="1.2"/>
+                <!-- Semak Rumput (Bush) & Monster Jungle -->
+        <ellipse cx="176" cy="186" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
+        <ellipse cx="272" cy="154" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
+        <ellipse cx="328" cy="264" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
+        <ellipse cx="424" cy="218" rx="16" ry="8.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
+        <ellipse cx="225" cy="312" rx="18" ry="9.5" fill="#2d6a2e" stroke="#74c69d" stroke-width="1"/>
+
+        <!-- Buff Ungu & Oranye -->
+        <ellipse cx="192" cy="158" rx="20" ry="11" fill="url(#buffPurp)"/>
+        <ellipse cx="192" cy="158" rx="9" ry="5" fill="#7e22ce" stroke="#f3e8ff" stroke-width="1.2"/>
+        <text x="192" y="161" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">⚡P</text>
+
+        <ellipse cx="248" cy="286" rx="20" ry="11" fill="url(#buffOrng)"/>
+        <ellipse cx="248" cy="286" rx="9" ry="5" fill="#ea580c" stroke="#ffedd5" stroke-width="1.2"/>
+        <text x="248" y="289" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">🔥O</text>
+
+        <ellipse cx="348" cy="128" rx="20" ry="11" fill="url(#buffOrng)"/>
+        <ellipse cx="348" cy="128" rx="9" ry="5" fill="#ea580c" stroke="#ffedd5" stroke-width="1.2"/>
+        <text x="348" y="131" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">🔥O</text>
+
+        <ellipse cx="408" cy="248" rx="20" ry="11" fill="url(#buffPurp)"/>
+        <ellipse cx="408" cy="248" rx="9" ry="5" fill="#7e22ce" stroke="#f3e8ff" stroke-width="1.2"/>
+        <text x="408" y="251" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="bold">⚡P</text>
+
+        <!-- Lord (Atas) & Turtle (Bawah) Sesuai Peta -->
+        <ellipse cx="235" cy="122" rx="20" ry="10" fill="#581c87" stroke="#e879f9" stroke-width="1.4"/>
+        <text x="235" y="125" text-anchor="middle" fill="#fae8ff" font-size="7.5" font-weight="bold">👑 LORD</text>
+
+        <ellipse cx="405" cy="282" rx="20" ry="10" fill="#0f766e" stroke="#5eead4" stroke-width="1.4"/>
+        <text x="405" y="285" text-anchor="middle" fill="#ccfbf1" font-size="7.5" font-weight="bold">🐢 TURTLE</text>
+
+        <!-- Base Biru & Merah -->
+        <polygon points="108,242 134,228 160,242 134,256" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+        <text x="134" y="245" text-anchor="middle" fill="#fff" font-size="7.8" font-weight="bold">🏰 BLUE</text>
+
+        <polygon points="442,84 468,70 494,84 468,98" fill="#b91c1c" stroke="#fca5a5" stroke-width="2"/>
+        <text x="468" y="87" text-anchor="middle" fill="#fff" font-size="7.8" font-weight="bold">🏯 RED</text>
+
+        <!-- Turret Merah -->
+        <rect x="332" y="54" width="16" height="15" rx="4" fill="#dc2626" stroke="#fecaca"/>
+        <text x="340" y="64" text-anchor="middle" fill="#fff" font-size="7.8">🗼</text>
+        <rect x="392" y="156" width="16" height="15" rx="4" fill="#dc2626" stroke="#fecaca"/>
+        <text x="400" y="166" text-anchor="middle" fill="#fff" font-size="7.8">🗼</text>
+        <rect x="482" y="232" width="16" height="15" rx="4" fill="#dc2626" stroke="#fecaca"/>
+        <text x="490" y="242" text-anchor="middle" fill="#fff" font-size="7.8">🗼</text>
+
+        <!-- Label Lane -->
+        <text x="122" y="96" fill="#fde68a" font-size="9.5" font-weight="bold">GOLD LANE</text>
+        <text x="458" y="346" fill="#93c5fd" font-size="9.5" font-weight="bold">EXP LANE</text>
+        <text x="292" y="216" fill="#f8fafc" font-size="9" font-weight="bold" opacity=".85">MID LANE</text>
+
+        <!-- Layer Arah Rotasi, Lord & Pion Hero -->
         <g id="vec"></g>
         <g id="lord" style="display:none">
-          <circle cx="415" cy="395" r="19" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
-          <text x="415" y="400" text-anchor="middle" fill="#000" font-size="12" font-weight="bold">👑</text>
+          <circle cx="235" cy="122" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+          <text x="235" y="126" text-anchor="middle" fill="#000" font-size="9.5" font-weight="bold">👑</text>
         </g>
         <g id="toks"></g>
       </svg>
@@ -121,7 +203,7 @@ button:active,button.btn-pressed{transform:scale(.95);filter:brightness(1.3);box
       <div class="row">
         <select id="scnSel" style="flex:1">
           <option value="basic_vision">1. BASIC RAHASIA: Buka Semak River & Bantu Mid Wave 1</option>
-          <option value="basic_path">2. BASIC RAHASIA: Pathing Buff Berlawanan Menuju Gold</option>
+          <option value="basic_path">2. BASIC RAHASIA: Pathing Buff Berlawanan</option>
           <option value="basic_freeze">3. BASIC RAHASIA: Freeze Minion & Last-Hit Tanpa Push</option>
           <option value="early_turtle">4. Early 02:00: Setup Kontes Turtle (Seimbang)</option>
           <option value="win_snowball">5. Kondisi MENANG: Invade Buff & Kunci Jungle Musuh</option>
@@ -282,49 +364,106 @@ MID:{std:["Arcane Boots","Enchanted Talisman","Lightning Truncheon","Divine Glai
 EXP:{std:["Tough Boots","War Axe","Queen's Wings","Dominance Ice","Oracle","Immortality"],brs:["Tough Boots","War Axe","Athena's Shield","Antique Cuirass","Oracle","Immortality"],tnk:["Tough Boots","War Axe","Cursed Helmet","Radiant Armor","Dominance Ice","Immortality"],hel:["Tough Boots","Dominance Ice","War Axe","Sea Halberd","Oracle","Immortality"],cc:["Tough Boots","War Axe","Brute Force Breastplate","Queen's Wings","Oracle","Immortality"],snw:["Warrior Boots","Sky Piercer","War Axe","Hunter Strike","Blade of Despair","Immortality"],def:["Tough Boots","Dominance Ice","Antique Cuirass","Athena's Shield","Guardian Helmet","Immortality"]},
 ROAM:{std:["Tough Boots (Conceal)","Dominance Ice","Antique Cuirass","Athena's Shield","Flask of the Oasis","Immortality"],brs:["Tough Boots (Conceal)","Athena's Shield","Radiant Armor","Antique Cuirass","Oracle","Immortality"],tnk:["Tough Boots (Encouragement)","Dominance Ice","Cursed Helmet","Blade Armor","Guardian Helmet","Immortality"],hel:["Tough Boots (Conceal)","Dominance Ice","Flask of the Oasis","Oracle","Antique Cuirass","Immortality"],cc:["Tough Boots (Conceal)","Dominance Ice","Brute Force Breastplate","Athena's Shield","Winter Crown","Immortality"],snw:["Rapid Boots (Dire Hit)","Dominance Ice","Fleeting Time","Athena's Shield","Antique Cuirass","Immortality"],def:["Tough Boots (Conceal)","Dominance Ice","Antique Cuirass","Athena's Shield","Guardian Helmet","Immortality"]}
 };
-const DB={},NAMES=[];HEROES.forEach(([n,r,t,m,c])=>{if(!DB[n]){DB[n]={n,r,t,m,c};NAMES.push(n);}});
+
+const DB={},NAMES=[];
+HEROES.forEach(([n,r,t,m,c])=>{if(!DB[n]){DB[n]={n,r,t,m,c};NAMES.push(n);}});
+
 let ep=0,tm=[],rf=[],sec=0,run=0,bk=0,rk=0,actN=0,drag=null,moved=0,swapId=null;
 const thp={exp:100,mid:100,gold:100};
 const ROLE_ICO={EXP:"🛡️",JUNGLE:"🗡️",MID:"🔮",GOLD:"🏹",ROAM:"💠"};
 const INIT=[
-  {id:"be",t:"blue",r:"EXP",h:"Lukas",x:85,y:155,a:1},{id:"bj",t:"blue",r:"JUNGLE",h:"Suyou",x:155,y:295,a:1},{id:"bm",t:"blue",r:"MID",h:"Zhuxin",x:225,y:375,a:1},{id:"bg",t:"blue",r:"GOLD",h:"Obsidia",x:435,y:535,a:1},{id:"br",t:"blue",r:"ROAM",h:"Kalea",x:265,y:345,a:1},
-  {id:"re",t:"red",r:"EXP",h:"Yu Zhong",x:345,y:65,a:1},{id:"rj",t:"red",r:"JUNGLE",h:"Veldora",x:445,y:255,a:1},{id:"rm",t:"red",r:"MID",h:"Zetian",x:375,y:225,a:1},{id:"rg",t:"red",r:"GOLD",h:"Beatrix",x:535,y:425,a:1},{id:"rr",t:"red",r:"ROAM",h:"Chip",x:335,y:265,a:1}
+  {id:"be",t:"blue",r:"EXP",h:"Lukas",x:365,y:325,a:1},{id:"bj",t:"blue",r:"JUNGLE",h:"Suyou",x:205,y:245,a:1},{id:"bm",t:"blue",r:"MID",h:"Zhuxin",x:245,y:215,a:1},{id:"bg",t:"blue",r:"GOLD",h:"Obsidia",x:155,y:118,a:1},{id:"br",t:"blue",r:"ROAM",h:"Kalea",x:275,y:205,a:1},
+  {id:"re",t:"red",r:"EXP",h:"Yu Zhong",x:445,y:265,a:1},{id:"rj",t:"red",r:"JUNGLE",h:"Veldora",x:385,y:125,a:1},{id:"rm",t:"red",r:"MID",h:"Zetian",x:345,y:175,a:1},{id:"rg",t:"red",r:"GOLD",h:"Beatrix",x:235,y:68,a:1},{id:"rr",t:"red",r:"ROAM",h:"Chip",x:325,y:185,a:1}
 ];
 let toks=JSON.parse(JSON.stringify(INIT));
-document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)return;b.classList.add("btn-pressed");setTimeout(()=>b.classList.remove("btn-pressed"),160);});
-const stop=()=>{ep++;tm.forEach(clearTimeout);tm=[];rf.forEach(cancelAnimationFrame);rf=[];lord.style.display="none";};
+
+const el=id=>document.getElementById(id);
+const clm=(v,a,b)=>Math.max(a,Math.min(b,v));
+const stop=()=>{ep++;tm.forEach(clearTimeout);tm=[];rf.forEach(cancelAnimationFrame);rf=[];const ld=el("lord");if(ld)ld.style.display="none";};
 const later=(f,d)=>{const e=ep;tm.push(setTimeout(()=>{if(e===ep)f();},d));};
 const setFeed=(label,title,text,secret="")=>{
   actN++;
-  actStatus.textContent=label;
-  actCount.textContent=actN+" Aksi";
-  expBox.querySelector("b").textContent="💡 "+title;
-  expTxt.textContent=text;
-  if(secret)secTxt.innerHTML=secret;
+  if(el("actStatus"))el("actStatus").textContent=label;
+  if(el("actCount"))el("actCount").textContent=actN+" Aksi";
+  if(el("expBox"))el("expBox").querySelector("b").textContent="💡 "+title;
+  if(el("expTxt"))el("expTxt").textContent=text;
+  if(secret&&el("secTxt"))el("secTxt").innerHTML=secret;
 };
-const clm=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest("button");
+  if(!b)return;
+  b.classList.add("btn-pressed");
+  setTimeout(()=>b.classList.remove("btn-pressed"),160);
+});
+
 function switchTab(n){
-  [1,2].forEach(i=>{document.getElementById("tabBtn"+i).classList.toggle("active",i===n);document.getElementById("pane"+i).classList.toggle("active",i===n);});
-  setFeed("Pindah Tab "+n,"Tab Aktif: "+(n===1?"Papan Strategi":"Mekanik Hero & Build"),n===1?"Kembali ke papan strategi 90 FPS.":"Pilih hero dan kondisi lawan untuk melihat build 6 slot dan cara counter.");
+  [1,2].forEach(i=>{
+    if(el("tabBtn"+i))el("tabBtn"+i).classList.toggle("active",i===n);
+    if(el("pane"+i))el("pane"+i).classList.toggle("active",i===n);
+  });
+  setFeed("Pindah Tab "+n,"Tab Aktif: "+(n===1?"Papan Strategi":"Mekanik Hero & Build"),n===1?"Kembali ke papan strategi isometrik 90 FPS.":"Pilih hero dan kondisi lawan untuk melihat build 6 slot dan cara counter.");
 }
+
 function draw(){
-  const L=document.getElementById("toks");L.innerHTML="";
+  const L=el("toks");if(!L)return;
+  L.innerHTML="";
   toks.forEach(t=>{
     const g=document.createElementNS("http://www.w3.org/2000/svg","g");
-    g.setAttribute("transform",`translate(${t.x},${t.y})`);if(!t.a)g.style.opacity=".35";
+    g.setAttribute("transform",`translate(${t.x},${t.y})`);
+    if(!t.a)g.style.opacity=".35";
     const fill=t.t==="blue"?"#1d4ed8":"#b91c1c",stroke=t.t==="blue"?"#93c5fd":"#fca5a5";
-    g.innerHTML=`<ellipse cx="0" cy="13" rx="15" ry="6" fill="#000" opacity=".45"/><circle r="19" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/><text y="-4" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">${t.a?ROLE_ICO[t.r]+t.r:"💀DEAD"}</text><text y="8" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="bold">${t.h.slice(0,8)}</text>`;
-    g.onpointerdown=e=>{e.stopPropagation();drag=t.id;moved=0;map.style.touchAction="none";};
+    g.innerHTML=`<ellipse cx="0" cy="11" rx="14" ry="5.5" fill="#000" opacity=".45"/><circle r="16.5" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/><text y="-3.5" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="bold">${t.a?(ROLE_ICO[t.r]||"")+t.r:"💀DEAD"}</text><text y="7.5" text-anchor="middle" fill="#fde68a" font-size="7.2" font-weight="bold">${t.h.slice(0,8)}</text>`;
+    g.onpointerdown=e=>{e.stopPropagation();drag=t.id;moved=0;const m=el("map");if(m)m.style.touchAction="none";};
     L.appendChild(g);
   });
 }
-window.onpointermove=e=>{if(!drag)return;moved=1;const r=map.getBoundingClientRect(),t=toks.find(x=>x.id===drag);if(t){t.x=clm((e.clientX-r.left)/r.width*600,35,565);t.y=clm((e.clientY-r.top)/r.height*600,35,565);draw();}};
-window.onpointerup=()=>{if(!drag)return;const id=drag;drag=null;map.style.touchAction="pan-y";if(!moved){const t=toks.find(x=>x.id===id);swapId=id;pTit.textContent=`Ganti ${t.r} (${t.t.toUpperCase()})`;pSel.value=t.h;pop.classList.add("open");setFeed("Menu Ganti Hero","Pilih Hero Pion","Tap 'Pasang di Peta' atau 'Cek Mekanik & Counter'.");}};
-function doSwap(){const t=toks.find(x=>x.id===swapId);if(t){t.h=pSel.value;t.a=1;draw();setFeed("Hero Dipasang","Pion Diperbarui",`${t.h} (${DB[t.h].t}) dipasang di posisi ${t.r}.`);}pop.classList.remove("open");}
-function inspectFromPop(){const h=pSel.value;doSwap();switchTab(2);tierFilter.value="ALL";filterHeroes();hSel.value=h;updHero();}
+
+window.onpointermove=e=>{
+  if(!drag)return;moved=1;
+  const m=el("map");if(!m)return;
+  const r=m.getBoundingClientRect(),t=toks.find(x=>x.id===drag);
+  if(t){t.x=clm((e.clientX-r.left)/r.width*600,55,545);t.y=clm((e.clientY-r.top)/r.height*420,38,382);draw();}
+};
+
+window.onpointerup=()=>{
+  if(!drag)return;const id=drag;drag=null;
+  const m=el("map");if(m)m.style.touchAction="pan-y";
+  if(!moved){
+    const t=toks.find(x=>x.id===id);
+    if(t&&el("pop")){
+      swapId=id;
+      el("pTit").textContent=`Ganti ${t.r} (${t.t.toUpperCase()})`;
+      el("pSel").value=t.h;
+      el("pop").classList.add("open");
+      setFeed("Menu Ganti Hero","Pilih Hero Pion","Tap 'Pasang di Peta' atau 'Cek Mekanik & Counter'.");
+    }
+  }
+};
+
+function doSwap(){
+  const t=toks.find(x=>x.id===swapId);
+  if(t&&el("pSel")){t.h=el("pSel").value;t.a=1;draw();setFeed("Hero Dipasang","Pion Diperbarui",`${t.h} (${DB[t.h].t}) dipasang di posisi ${t.r}.`);}
+  if(el("pop"))el("pop").classList.remove("open");
+}
+
+function inspectFromPop(){
+  const h=el("pSel")?el("pSel").value:NAMES[0];
+  doSwap();switchTab(2);
+  if(el("tierFilter"))el("tierFilter").value="ALL";
+  filterHeroes();
+  if(el("hSel"))el("hSel").value=h;
+  updHero();
+}
+
 function move90(trg,dur=750){
-  const e=ep,st={},v=document.getElementById("vec");v.innerHTML="";
-  toks.forEach(t=>{if(trg[t.id]&&t.id!==drag){st[t.id]={x:t.x,y:t.y};v.innerHTML+=`<line x1="${t.x}" y1="${t.y}" x2="${trg[t.id].x}" y2="${trg[t.id].y}" stroke="${t.t==="red"?"#f87171":"#38bdf8"}" stroke-width="3" stroke-dasharray="6,4"/>`;}});
+  const e=ep,st={},v=el("vec");if(v)v.innerHTML="";
+  toks.forEach(t=>{
+    if(trg[t.id]&&t.id!==drag){
+      st[t.id]={x:t.x,y:t.y};
+      if(v)v.innerHTML+=`<line x1="${t.x}" y1="${t.y}" x2="${trg[t.id].x}" y2="${trg[t.id].y}" stroke="${t.t==="red"?"#f87171":"#38bdf8"}" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+    }
+  });
   const t0=performance.now(),stepMs=1000/90;let last=t0;
   function frame(now){
     if(e!==ep)return;
@@ -338,57 +477,77 @@ function move90(trg,dur=750){
   }
   rf.push(requestAnimationFrame(frame));
 }
+
 function autoProFull(){
   stop();toks=JSON.parse(JSON.stringify(INIT));draw();
   const steps=[
-    {t:0,m:"00:25 — Tahap 1: Vision Semak River & Bantu Mid Wave 1",d:"Roamer membuka semak tengah agar Midlaner bisa menghabiskan minion pertama lebih cepat daripada Mage musuh, sementara Jungler mulai dari Purple Buff.",s:"<b>Basic Rahasia #1:</b> Roamer wajib bantu clear wave 1 di Mid agar Midlaner bisa rotasi duluan dan Jungler aman dari rusuhan.",p:{be:{x:115,y:105},bj:{x:155,y:245},bm:{x:275,y:315},br:{x:285,y:285},bg:{x:445,y:535},re:{x:285,y:65},rj:{x:435,y:195},rm:{x:335,y:255},rr:{x:320,y:270},rg:{x:535,y:395}}},
-    {t:2800,m:"01:30 — Tahap 2: Level 4 Spike & Rotasi Gank Gold Lane",d:"Jungler selesai mengambil Orange Buff tepat di level 4, lalu bersama Roamer dan Midlaner melakukan gank ke Gold Lane musuh.",s:"<b>Basic Rahasia #2:</b> Setelah wave mid bersih, Midlaner menghilang dari mini-map agar side lane musuh mundur karena takut di-gank.",p:{be:{x:155,y:85},bj:{x:445,y:485},bm:{x:465,y:465},br:{x:495,y:455},bg:{x:495,y:515},re:{x:265,y:65},rj:{x:345,y:215},rm:{x:485,y:385},rr:{x:515,y:405},rg:{x:535,y:415}}},
-    {t:5600,m:"02:00 — Tahap 3: Setup Kontes Turtle Pertama",d:"Roam dan Mid mengamankan semak river dekat pit Turtle lebih dulu. EXP Lane merapat menutup jalur masuk Jungler musuh.",s:"<b>Basic Rahasia #3:</b> Kuasai semak dulu sebelum memukul Turtle agar Jungler lawan tidak bisa masuk mencuri objektif.",p:{be:{x:165,y:145},bj:{x:205,y:175},bm:{x:245,y:205},br:{x:230,y:165},bg:{x:455,y:535},re:{x:245,y:115},rj:{x:265,y:145},rm:{x:295,y:175},rr:{x:255,y:135},rg:{x:535,y:385}}},
-    {t:8400,m:"06:30 — Tahap 4: Snowball Invade & Kunci 2 Buff Musuh",d:"Saat unggul gold, tim biru masuk menguasai hutan atas musuh untuk merampas buff dan memaksa lawan terkurung di base.",s:"<b>Basic Rahasia #4:</b> Saat menang, rampas buff musuh dan jangan gegabah mati sendiri yang memberi shut-down gold.",p:{be:{x:265,y:65},bj:{x:385,y:195},bm:{x:345,y:235},br:{x:365,y:175},bg:{x:495,y:415},re:{x:335,y:65},rj:{x:445,y:155},rm:{x:415,y:195},rr:{x:405,y:175},rg:{x:535,y:345}}},
-    {t:11200,m:"10:00 — Tahap 5: Formasi 1-3-1 Split Push & Pancing Lord",d:"EXP dan Gold menekan dua jalur samping bersamaan sementara 3 hero tengah memancing Lord.",s:"<b>Basic Rahasia #5:</b> Sinkronkan gelombang minion di 3 lane sebelum Lord berjalan agar pertahanan lawan terpecah.",p:{be:{x:335,y:65},bj:{x:395,y:385},bm:{x:375,y:365},br:{x:385,y:405},bg:{x:525,y:325},re:{x:365,y:65},rj:{x:435,y:365},rm:{x:425,y:345},rr:{x:415,y:385},rg:{x:535,y:285}}},
-    {t:14000,m:"13:30 — Tahap 6: Kawal Lord & Straight Push Base",d:"Lord berjalan di jalur terlemah bersama seluruh tim untuk menghancurkan turret dan menyelesaikan pertandingan.",s:"<b>Basic Rahasia #6:</b> Fokus hancurkan Base Crystal saat Lord menabrak base; jangan terpancing mengejar tank musuh.",p:{be:{x:485,y:75},bj:{x:525,y:105},bm:{x:485,y:115},br:{x:505,y:95},bg:{x:505,y:125},re:{x:515,y:65},rj:{x:535,y:85},rm:{x:505,y:85},rr:{x:525,y:75},rg:{x:540,y:95}}}
+    {t:0,m:"00:25 — Tahap 1: Vision Semak River & Bantu Mid Wave 1",d:"Roamer membuka semak tengah agar Midlaner bisa menghabiskan minion pertama lebih cepat daripada Mage musuh, sementara Jungler mulai dari Purple Buff.",s:"<b>Basic Rahasia #1:</b> Roamer wajib bantu clear wave 1 di Mid agar Midlaner bisa rotasi duluan dan Jungler aman dari rusuhan.",p:{be:{x:385,y:310},bj:{x:192,y:158},bm:{x:282,y:205},br:{x:296,y:192},bg:{x:145,y:112},re:{x:455,y:255},rj:{x:348,y:128},rm:{x:325,y:178},rr:{x:312,y:190},rg:{x:225,y:65}}},
+    {t:2800,m:"01:30 — Tahap 2: Level 4 Spike & Rotasi Gank Lane",d:"Jungler mencapai level 4 lalu bersama Roamer dan Midlaner melakukan gank terkoordinasi untuk menekan jalur lawan.",s:"<b>Basic Rahasia #2:</b> Setelah wave mid bersih, Midlaner menghilang dari mini-map agar side lane musuh mundur karena takut di-gank.",p:{be:{x:395,y:300},bj:{x:425,y:255},bm:{x:445,y:245},br:{x:465,y:238},bg:{x:165,y:105},re:{x:465,y:248},rj:{x:365,y:145},rm:{x:455,y:225},rr:{x:475,y:220},rg:{x:215,y:72}}},
+    {t:5600,m:"02:00 — Tahap 3: Setup Kontes Turtle (Kolam Bawah)",d:"Roam dan Mid mengamankan semak dekat kolam Turtle lebih dulu, EXP merapat membantu, sementara Gold Lane menjaga lane atas.",s:"<b>Basic Rahasia #3:</b> Kuasai semak dulu sebelum memukul Turtle agar Jungler lawan tidak bisa masuk mencuri objektif.",p:{be:{x:385,y:285},bj:{x:405,y:282},bm:{x:375,y:265},br:{x:395,y:262},bg:{x:155,y:118},re:{x:425,y:265},rj:{x:415,y:272},rm:{x:395,y:252},rr:{x:410,y:255},rg:{x:235,y:68}}},
+    {t:8400,m:"06:30 — Tahap 4: Snowball Invade & Kunci Buff Musuh",d:"Saat unggul gold, tim biru masuk menguasai hutan atas musuh untuk merampas buff dan memaksa lawan terkurung.",s:"<b>Basic Rahasia #4:</b> Saat menang, rampas buff musuh dan jangan gegabah mati sendiri yang memberi shut-down gold.",p:{be:{x:415,y:275},bj:{x:348,y:128},bm:{x:325,y:155},br:{x:338,y:118},bg:{x:195,y:92},re:{x:455,y:255},rj:{x:415,y:95},rm:{x:385,y:125},rr:{x:375,y:115},rg:{x:255,y:58}}},
+    {t:11200,m:"10:00 — Tahap 5: Formasi 1-3-1 Split Push & Pancing Lord",d:"EXP dan Gold menekan dua jalur luar bersamaan sementara 3 hero tengah memancing Lord di kolam atas.",s:"<b>Basic Rahasia #5:</b> Sinkronkan gelombang minion di 3 lane sebelum Lord berjalan agar pertahanan lawan terpecah.",p:{be:{x:465,y:248},bj:{x:235,y:122},bm:{x:255,y:135},br:{x:245,y:108},bg:{x:215,y:75},re:{x:485,y:235},rj:{x:275,y:105},rm:{x:265,y:118},rr:{x:285,y:115},rg:{x:245,y:62}}},
+    {t:14000,m:"13:30 — Tahap 6: Kawal Lord & Straight Push Base",d:"Lord berjalan bersama seluruh tim untuk menghancurkan turret dan menyelesaikan pertandingan.",s:"<b>Basic Rahasia #6:</b> Fokus hancurkan Base Crystal saat Lord menabrak base; jangan terpancing mengejar tank musuh.",p:{be:{x:455,y:92},bj:{x:475,y:102},bm:{x:448,y:105},br:{x:462,y:88},bg:{x:458,y:112},re:{x:472,y:82},rj:{x:485,y:90},rm:{x:465,y:92},rr:{x:478,y:85},rg:{x:488,y:96}}}
   ];
-  steps.forEach((st,idx)=>{later(()=>{clk.textContent=st.m.slice(0,5);setFeed("Auto Pro Step "+(idx+1)+"/6",st.m,st.d,st.s);move90(st.p,850);if(idx===5){lord.style.display="block";lord.setAttribute("transform","translate(85,-275)");}},st.t);});
+  steps.forEach((st,idx)=>{
+    later(()=>{
+      if(el("clk"))el("clk").textContent=st.m.slice(0,5);
+      setFeed("Auto Pro Step "+(idx+1)+"/6",st.m,st.d,st.s);
+      move90(st.p,850);
+      if(idx===5&&el("lord")){el("lord").style.display="block";el("lord").setAttribute("transform","translate(233,-30)");}
+    },st.t);
+  });
 }
+
 function runScenario(){
-  stop();const s=scnSel.value;
+  stop();const s=el("scnSel")?el("scnSel").value:"early_turtle";
   if(s==="basic_vision"){
-    setFeed("Skenario 1","Basic Rahasia: Buka Semak River & Bantu Mid Wave 1","Roamer langsung menuju semak tengah sungai untuk membuka posisi Mage/Roam musuh, lalu membantu Midlaner membersihkan minion pertama lebih cepat.","<b>Kenapa orang jarang tahu?</b> Banyak Roamer langsung ke Gold Lane dari menit 00:00, akibatnya Midlaner kalah rotasi dan Jungler kita mudah dirusuh!");
-    move90({be:{x:115,y:105},bj:{x:155,y:245},bm:{x:275,y:315},br:{x:290,y:280},bg:{x:445,y:535},re:{x:285,y:65},rj:{x:435,y:195},rm:{x:335,y:255},rr:{x:320,y:270},rg:{x:535,y:395}});
+    setFeed("Skenario 1","Basic Rahasia: Buka Semak River & Bantu Mid Wave 1","Roamer langsung menuju semak tengah sungai untuk membuka posisi Mage/Roam musuh, lalu membantu Midlaner membersihkan minion pertama lebih cepat.","<b>Kenapa orang jarang tahu?</b> Banyak Roamer langsung ke side lane dari awal, akibatnya Midlaner kalah rotasi dan Jungler mudah dirusuh!");
+    move90({be:{x:385,y:310},bj:{x:192,y:158},bm:{x:282,y:205},br:{x:296,y:192},bg:{x:145,y:112},re:{x:455,y:255},rj:{x:348,y:128},rm:{x:325,y:178},rr:{x:312,y:190},rg:{x:225,y:65}});
   }else if(s==="basic_path"){
-    setFeed("Skenario 2","Basic Rahasia: Pathing Buff Berlawanan Menuju Gold","Jungler memulai dari Purple Buff atas menuju Orange Buff bawah agar tepat saat mencapai level 4 posisinya sudah berada di dekat Gold Lane.","<b>Kenapa penting?</b> Kalau mulai dari buff searah Gold Lane, saat level 4 kamu malah ada di EXP Lane sementara Goldlaner kena gank duluan.");
-    move90({bj:{x:155,y:245},rj:{x:435,y:195}});later(()=>move90({bj:{x:185,y:415},rj:{x:455,y:355}}),800);
+    setFeed("Skenario 2","Basic Rahasia: Pathing Buff Berlawanan","Jungler memulai dari Purple Buff lalu rotasi ke Orange Buff agar level 4 tercapai tepat saat masuk momentum objektif/gank.","<b>Kenapa penting?</b> Urutan camp menentukan posisi saat level 4 spike.");
+    move90({bj:{x:192,y:158},rj:{x:348,y:128}});later(()=>move90({bj:{x:248,y:286},rj:{x:408,y:248}}),800);
   }else if(s==="basic_freeze"){
-    setFeed("Skenario 3","Basic Rahasia: Freeze Minion & Zoning EXP/Gold","Saat unggul duel di lane, EXP & Gold berhenti memukul minion dan hanya mengambil last-hit sambil berdiri di depan minion musuh agar lawan tidak mendapat XP/Gold.","<b>Efeknya:</b> Bisa unggul gold dan level tanpa perlu membunuh lawan.");
-    move90({be:{x:225,y:68},bg:{x:525,y:455},re:{x:295,y:65},rg:{x:535,y:365}});
+    setFeed("Skenario 3","Basic Rahasia: Freeze Minion & Zoning EXP/Gold","Saat unggul duel di lane, berhenti memukul minion dan cukup last-hit sambil berdiri di depan minion musuh agar lawan kehilangan XP dan Gold.","<b>Efeknya:</b> Unggul ekonomi tanpa perlu membunuh lawan.");
+    move90({be:{x:435,y:272},bg:{x:205,y:82},re:{x:465,y:252},rg:{x:235,y:65}});
   }else if(s==="early_turtle"){
-    setFeed("Skenario 4","Early 02:00: Setup Kontes Turtle","Roam & Mid menguasai area sungai atas dekat Turtle lebih dulu untuk zoning Jungler musuh, EXP merapat membantu, sementara Gold Lane tetap aman farming di bawah.","<b>Tips Pro:</b> Jika kalah jumlah, Jungler jangan masuk pit sebelum CC utama lawan keluar.");
-    move90({be:{x:165,y:145},bj:{x:205,y:175},bm:{x:245,y:205},br:{x:230,y:165},bg:{x:445,y:535},re:{x:245,y:115},rj:{x:265,y:145},rm:{x:295,y:175},rr:{x:255,y:135},rg:{x:535,y:395}});
+    setFeed("Skenario 4","Early 02:00: Setup Kontes Turtle","Roam & Mid menguasai area kolam Turtle lebih dulu untuk zoning Jungler musuh, EXP merapat membantu, sementara Gold Lane menjaga jalur atas.","<b>Tips Pro:</b> Jika kalah jumlah, Jungler jangan masuk pit sebelum CC utama lawan keluar.");
+    move90({be:{x:385,y:285},bj:{x:405,y:282},bm:{x:375,y:265},br:{x:395,y:262},bg:{x:155,y:118},re:{x:425,y:265},rj:{x:415,y:272},rm:{x:395,y:252},rr:{x:410,y:255},rg:{x:235,y:68}});
   }else if(s==="win_snowball"){
-    setFeed("Skenario 5","Kondisi MENANG: Freeze Lane & Invade Jungle","Saat unggul gold, jangan paksa tabrak turret tanpa Lord. Roam, Mid & Jungler masuk merampas Buff musuh agar Jungler lawan tertinggal level.","<b>Disiplin Menang:</b> Kunci 2 buff lawan agar musuh kehilangan sumber ekonomi.");
-    move90({be:{x:245,y:75},bj:{x:385,y:195},bm:{x:345,y:235},br:{x:365,y:175},bg:{x:475,y:455},re:{x:315,y:65},rj:{x:445,y:155},rm:{x:415,y:195},rr:{x:405,y:175},rg:{x:535,y:355}});
+    setFeed("Skenario 5","Kondisi MENANG: Freeze Lane & Invade Jungle","Saat unggul gold, jangan paksa tabrak turret tanpa Lord. Roam, Mid & Jungler masuk merampas Buff musuh agar Jungler lawan tertinggal level.","<b>Disiplin Menang:</b> Kunci buff lawan agar musuh kehilangan sumber ekonomi.");
+    move90({be:{x:415,y:275},bj:{x:348,y:128},bm:{x:325,y:155},br:{x:338,y:118},bg:{x:195,y:92},re:{x:455,y:255},rj:{x:415,y:95},rm:{x:385,y:125},rr:{x:375,y:115},rg:{x:255,y:58}});
   }else if(s==="win_split"){
-    setFeed("Skenario 6","Kondisi MENANG: 1-3-1 Split Push & Pancing Lord","EXP & Gold menekan 2 jalur luar bersamaan sementara 3 hero tengah memancing Lord. Musuh dipaksa memilih antara menjaga lane atau kehilangan Lord.","<b>Syarat 1-3-1:</b> 3 hero di area Lord tidak boleh mati terculik.");
-    move90({be:{x:315,y:65},bj:{x:395,y:385},bm:{x:375,y:365},br:{x:385,y:405},bg:{x:525,y:325},re:{x:345,y:65},rj:{x:435,y:365},rm:{x:425,y:345},rr:{x:415,y:385},rg:{x:535,y:285}});
+    setFeed("Skenario 6","Kondisi MENANG: 1-3-1 Split Push & Pancing Lord","EXP & Gold menekan dua jalur luar bersamaan sementara 3 hero tengah memancing Lord. Musuh dipaksa memilih antara menjaga lane atau kehilangan Lord.","<b>Syarat 1-3-1:</b> 3 hero di area Lord tidak boleh mati terculik.");
+    move90({be:{x:465,y:248},bj:{x:235,y:122},bm:{x:255,y:135},br:{x:245,y:108},bg:{x:215,y:75},re:{x:485,y:235},rj:{x:275,y:105},rm:{x:265,y:118},rr:{x:285,y:115},rg:{x:245,y:62}});
   }else if(s==="lose_def"){
     setFeed("Skenario 7","Kondisi KALAH: High-Ground Defense & Cut Minion","Saat tertinggal jauh, tarik semua hero bertahan di sekitar base/turret dalam untuk membersihkan gelombang minion cepat. Hindari masuk sendirian ke hutan gelap.","<b>Kunci Bertahan:</b> Habiskan gelombang minion musuh sebelum masuk ke turret.");
-    move90({be:{x:115,y:415},bj:{x:135,y:465},bm:{x:165,y:435},br:{x:175,y:395},bg:{x:195,y:485},re:{x:195,y:345},rj:{x:235,y:385},rm:{x:265,y:355},rr:{x:225,y:325},rg:{x:295,y:425}});
+    move90({be:{x:215,y:265},bj:{x:175,y:255},bm:{x:195,y:235},br:{x:205,y:220},bg:{x:145,y:215},re:{x:265,y:235},rj:{x:235,y:215},rm:{x:255,y:195},rr:{x:270,y:185},rg:{x:195,y:175}});
   }else if(s==="lose_trade"){
-    setFeed("Skenario 8","Kondisi KALAH: Cross-Map Trade (Tukar Objektif)","Ketika 5 hero musuh berkumpul di pit Lord kanan bawah dan tim kita kalah kuat untuk kontes, kirim EXP & Gold mendorong jalur EXP atas untuk mencuri turret/buff.","<b>Prinsip Trade:</b> Tukar objektif yang mustahil dimenangkan dengan turret di sisi seberang.");
-    move90({be:{x:315,y:65},bj:{x:165,y:245},bm:{x:225,y:365},br:{x:245,y:375},bg:{x:365,y:535},re:{x:395,y:385},rj:{x:415,y:395},rm:{x:435,y:365},rr:{x:395,y:415},rg:{x:455,y:395}});
+    setFeed("Skenario 8","Kondisi KALAH: Cross-Map Trade (Tukar Objektif)","Ketika 5 hero musuh berkumpul di objektif sisi lain dan tim kita kalah kuat untuk kontes, dorong jalur berlawanan untuk mencuri turret/buff.","<b>Prinsip Trade:</b> Tukar objektif yang mustahil dimenangkan dengan turret di sisi seberang.");
+    move90({be:{x:465,y:248},bj:{x:205,y:245},bm:{x:245,y:215},br:{x:265,y:205},bg:{x:215,y:75},re:{x:235,y:122},rj:{x:250,y:132},rm:{x:260,y:115},rr:{x:225,y:135},rg:{x:268,y:125}});
   }else{
-    setFeed("Skenario 9","Kondisi KALAH: Bush Trap (Jebakan Semak) Comeback","Kumpulkan 4 hero burst di semak jalur rotasi musuh yang sering dilewati carry sendirian. Satu pickoff pada Jungler/Goldlaner lawan langsung membalikkan tempo.","<b>Aturan Bush Trap:</b> Pastikan semak tidak terlihat minion musuh.");
-    move90({be:{x:295,y:345},bj:{x:305,y:355},bm:{x:290,y:365},br:{x:315,y:335},bg:{x:395,y:535},re:{x:215,y:175},rj:{x:335,y:275},rm:{x:365,y:245},rr:{x:385,y:225},rg:{x:525,y:345}});
+    setFeed("Skenario 9","Kondisi KALAH: Bush Trap (Jebakan Semak) Comeback","Kumpulkan 4 hero burst di semak jalur rotasi musuh yang sering dilewati carry sendirian. Satu pickoff pada carry lawan langsung membalikkan tempo.","<b>Aturan Bush Trap:</b> Pastikan semak tidak terlihat minion musuh.");
+    move90({be:{x:328,y:264},bj:{x:338,y:254},bm:{x:318,y:272},br:{x:342,y:268},bg:{x:165,y:105},re:{x:415,y:275},rj:{x:355,y:195},rm:{x:375,y:185},rr:{x:390,y:175},rg:{x:245,y:62}});
   }
 }
-function actBuff(){stop();setFeed("JG Clear Buff","Jungler Clear Buff","Jungler mengambil Purple Buff lalu Orange Buff menuju level 4 agar siap gank atau kontes Turtle.");move90({bj:{x:155,y:245},rj:{x:435,y:195}});later(()=>move90({bj:{x:185,y:415},rj:{x:455,y:355}}),850);}
-function actGank(){stop();const l=gLane.value,bm=toks[2];setFeed("Gank "+l.toUpperCase(),"Koordinasi Gank 3-Man","Roamer menjemput Midlaner untuk bergerak bersama Jungler menciptakan keunggulan jumlah di "+l.toUpperCase()+" Lane.");move90({br:{x:bm.x-16,y:bm.y+12}});later(()=>{if(l==="gold")move90({br:{x:505,y:455},bm:{x:475,y:475},bj:{x:465,y:505},rr:{x:535,y:385},rm:{x:515,y:365}});else if(l==="exp")move90({br:{x:175,y:85},bm:{x:205,y:95},bj:{x:235,y:105},rr:{x:285,y:65},rj:{x:315,y:75}});else move90({br:{x:285,y:275},bm:{x:265,y:295},bj:{x:255,y:255},rr:{x:345,y:215},rm:{x:365,y:225}});},700);}
-function actInv(){stop();setFeed("Rusuh Buff","Invade Buff Musuh","Roam dan Jungler masuk mencuri Buff musuh untuk menunda level 4 Jungler lawan.");move90({br:{x:415,y:185},bj:{x:435,y:195},rj:{x:435,y:195}});later(()=>{toks[6].a=0;bk++;document.getElementById("bk").textContent=bk;draw();later(()=>{toks[6].a=1;draw();},3000);},850);}
-function actKill(){stop();const v=toks.find(x=>x.t==="red"&&x.a)||toks[7];setFeed("Pickoff","Pickoff Target","Menumbangkan "+v.h+" membuka ruang gratis untuk objektif.");move90({bj:{x:v.x-15,y:v.y+10}});later(()=>{v.a=0;bk++;document.getElementById("bk").textContent=bk;draw();later(()=>{v.a=1;draw();},3000);},650);}
+
+function actBuff(){stop();setFeed("JG Clear Buff","Jungler Clear Buff","Jungler mengambil Purple Buff lalu Orange Buff menuju level 4 agar siap gank atau kontes objektif.");move90({bj:{x:192,y:158},rj:{x:348,y:128}});later(()=>move90({bj:{x:248,y:286},rj:{x:408,y:248}}),850);}
+function actGank(){stop();const l=el("gLane")?el("gLane").value:"gold",bm=toks[2];setFeed("Gank "+l.toUpperCase(),"Koordinasi Gank 3-Man","Roamer menjemput Midlaner untuk bergerak bersama Jungler menciptakan keunggulan jumlah di "+l.toUpperCase()+" Lane.");move90({br:{x:bm.x-14,y:bm.y+8}});later(()=>{if(l==="gold")move90({br:{x:205,y:82},bm:{x:185,y:95},bj:{x:175,y:112},rr:{x:235,y:68},rm:{x:255,y:58}});else if(l==="exp")move90({br:{x:445,y:255},bm:{x:425,y:265},bj:{x:415,y:278},rr:{x:475,y:240},rj:{x:495,y:230}});else move90({br:{x:315,y:192},bm:{x:295,y:202},bj:{x:285,y:182},rr:{x:345,y:175},rm:{x:355,y:182}});},700);}
+function actInv(){stop();setFeed("Rusuh Buff","Invade Buff Musuh","Roam dan Jungler masuk mencuri Buff musuh untuk menunda level 4 Jungler lawan.");move90({br:{x:338,y:118},bj:{x:352,y:128},rj:{x:348,y:128}});later(()=>{toks[6].a=0;bk++;if(el("bk"))el("bk").textContent=bk;draw();later(()=>{toks[6].a=1;draw();},3000);},850);}
+function actKill(){stop();const v=toks.find(x=>x.t==="red"&&x.a)||toks[7];setFeed("Pickoff","Pickoff Target","Menumbangkan "+v.h+" membuka ruang gratis untuk objektif.");move90({bj:{x:v.x-14,y:v.y+8}});later(()=>{v.a=0;bk++;if(el("bk"))el("bk").textContent=bk;draw();later(()=>{v.a=1;draw();},3000);},650);}
 const weakT=()=>thp.mid<thp.exp&&thp.mid<=thp.gold?"mid":thp.gold<thp.exp?"gold":"exp";
-function hitT(l){thp[l]=Math.max(0,thp[l]-25);document.getElementById("ht-"+l).textContent=thp[l]+"%";document.getElementById("hb-"+l).style.width=thp[l]+"%";setFeed("Hit Turret "+l.toUpperCase(),"HP Turret Berkurang","Turret "+l.toUpperCase()+" tersisa "+thp[l]+"%.");}
-function actLord(){stop();const w=weakT(),d={exp:{x:325,y:65},mid:{x:385,y:205},gold:{x:535,y:325}}[w];lord.style.display="block";setFeed("Lord March","Lord March ke "+w.toUpperCase(),"Lord berjalan menuju turret terlemah ("+w.toUpperCase()+"). Kawal Lord dan jaga lane lain.");move90({br:{x:d.x-22,y:d.y+18},bg:{x:d.x-32,y:d.y+25},rr:{x:d.x+22,y:d.y-15}});const e=ep,t0=performance.now();(function ml(n){if(e!==ep)return;const p=clm((n-t0)/1100,0,1);lord.setAttribute("transform",`translate(${(d.x-415)*p},${(d.y-395)*p})`);if(p<1)rf.push(requestAnimationFrame(ml));else{thp[w]=0;document.getElementById("ht-"+w).textContent="0%";document.getElementById("hb-"+w).style.width="0%";}})(t0);}
-function toggleClk(){run=!run;clkBtn.textContent=run?"⏸ Pause Jam":"▶ Start Jam";setFeed(run?"Jam Berjalan":"Jam Dijeda","Kontrol Waktu Match",run?"Timer match sedang berjalan (1 detik = 15 detik in-game).":"Timer match dihentikan sementara.");}
-setInterval(()=>{if(!run)return;sec+=15;clk.textContent=`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;},1000);
-function resetAll(){stop();pop.classList.remove("open");toks=JSON.parse(JSON.stringify(INIT));bk=rk=sec=0;run=0;clkBtn.textContent="▶ Start Jam";thp.exp=thp.mid=thp.gold=100;["exp","mid","gold"].forEach(l=>{document.getElementById("ht-"+l).textContent="100%";document.getElementById("hb-"+l).style.width="100%";});document.getElementById("bk").textContent=0;document.getElementById("rk").textContent=0;clk.textContent="00:00";vec.innerHTML="";draw();setFeed("Reset Selesai","Peta Di-reset","Semua pion, skor, HP turret, dan waktu kembali ke posisi awal.");}
-function filterHeroes(){const tf=tierFilter.value,list=NAMES.filter(n=>tf==="ALL"||DB[n].t===tf);hSel.innerHTML=list.map(n=>`<option value="${n}">[${DB[n].t}] ${n} (${DB[n].r})</option>`).join("");updHero();setFeed("Filter Tier","Tier Hero: "+t
+function hitT(l){thp[l]=Math.max(0,thp[l]-25);if(el("ht-"+l))el("ht-"+l).textContent=thp[l]+"%";if(el("hb-"+l))el("hb-"+l).style.width=thp[l]+"%";setFeed("Hit Turret "+l.toUpperCase(),"HP Turret Berkurang","Turret "+l.toUpperCase()+" tersisa "+thp[l]+"%.");}
+function actLord(){stop();const w=weakT(),d={exp:{x:490,y:242},mid:{x:400,y:166},gold:{x:235,y:68}}[w];if(el("lord"))el("lord").style.display="block";setFeed("Lord March","Lord March ke "+w.toUpperCase(),"Lord berjalan menuju turret terlemah ("+w.toUpperCase()+"). Kawal Lord dan jaga lane lain.");move90({br:{x:d.x-18,y:d.y+12},bg:{x:d.x-28,y:d.y+18},rr:{x:d.x+18,y:d.y-10}});const e=ep,t0=performance.now();(function ml(n){if(e!==ep)return;const p=clm((n-t0)/1100,0,1);if(el("lord"))el("lord").setAttribute("transform",`translate(${(d.x-235)*p},${(d.y-122)*p})`);if(p<1)rf.push(requestAnimationFrame(ml));else{thp[w]=0;if(el("ht-"+w))el("ht-"+w).textContent="0%";if(el("hb-"+w))el("hb-"+w).style.width="0%";}})(t0);}
+
+function toggleClk(){
+  run=!run;
+  if(el("clkBtn"))el("clkBtn").textContent=run?"⏸ Pause Jam":"▶ Start Jam";
+  setFeed(run?"Jam Berjalan":"Jam Dijeda","Kontrol Waktu Match",run?"Timer match sedang berjalan (1 detik = 15 detik in-game).":"Timer match dihentikan sementara.");
+}
+setInterval(()=>{if(!run||!el("clk"))return;sec+=15;el("clk").textContent=`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;},1000);
+
+function resetAll(){
+  stop();if(el("pop"))el("pop").classList.remove("open");
+  toks=JSON.parse(JSON.stringify(INIT));bk=rk=sec=0;run=0;
+  if(el("clkBtn"))el("clkBtn").textContent="▶ Start Jam";
+  thp.exp=thp.mid=thp.gold=100;
+  ["exp","mid","gold
